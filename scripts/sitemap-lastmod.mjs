@@ -15,6 +15,10 @@ const changedRoutes = new Map([
   '/projects/render-commercial-dafne/', '/projects/render-commercial-ec-salon/',
 ].map((route) => [route, '2026-11-23']));
 
+for (const route of ['/', '/interior-designer-boca-raton/', '/interior-designer-sunny-isles/', '/projects/home-fl/']) {
+  changedRoutes.set(route, '2026-11-28');
+}
+
 const journalDates = new Map(readdirSync(journalRoot)
   .filter((file) => /\.mdx?$/.test(file))
   .flatMap((file) => {
