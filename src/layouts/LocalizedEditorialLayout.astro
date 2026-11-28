@@ -44,7 +44,7 @@ const schema = {
   about: { '@id': SITE.url + '/#organization' },
 };
 ---
-<Layout title={page.seoTitle} description={page.description} canonical={page.canonical} language={page.lang} ogImageAlt={alt}>
+<Layout title={page.seoTitle} description={page.description} canonical={page.canonical} language={page.lang}>
   <Fragment slot="head" set:html={schemaScript(schema)} />
   {faqs.length > 0 && <Fragment slot="head" set:html={schemaScript({ ...faqSchema(faqs), inLanguage: page.lang })} />}
   <header slot="header" class="fixed inset-x-0 top-0 z-50 border-b border-sand/60 bg-bone/95">
