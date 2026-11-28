@@ -100,10 +100,10 @@ const isResidential = service.id === 'luxury-residential-interior-design-miami';
 
 		<section class="container-editorial grid gap-14 py-16 lg:grid-cols-12 lg:py-24">
 			<div class="lg:col-span-4">
-				<p class="eyebrow text-stone">Overview</p>
+				<h2 class="eyebrow text-stone">Overview</h2>
 				<p class="mt-4 text-lg leading-relaxed text-graphite">{service.data.introduction}</p>
 				<div class="mt-10">
-					<p class="eyebrow text-stone">Also explore</p>
+					<h2 class="eyebrow text-stone">Also explore</h2>
 					<ul class="mt-4 space-y-2 text-sm text-graphite">
 						<li class="border-b border-sand pb-2"><a href={locationUrl('miami')} class="hover:text-stone">Interior Design in Miami</a></li>
 						<li class="border-b border-sand pb-2"><a href={locationUrl('miami-beach')} class="hover:text-stone">Interior Design in Miami Beach</a></li>
@@ -154,7 +154,7 @@ const isResidential = service.id === 'luxury-residential-interior-design-miami';
 			<section class="container-editorial max-w-3xl pb-20">
 				<h2 class="font-display text-3xl">Frequently asked questions</h2>
 				<div class="mt-8">
-					<FAQ faqs={faqs} context={`service-${service.id}`} />
+					<FAQ faqs={faqs} context={`service-${service.id}`} questionHeadings={true} />
 				</div>
 			</section>
 		)}
