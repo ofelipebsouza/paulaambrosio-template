@@ -15,7 +15,7 @@ const changedRoutes = new Map([
   '/projects/render-commercial-dafne/', '/projects/render-commercial-ec-salon/',
 ].map((route) => [route, '2026-11-23']));
 
-for (const route of ['/', '/interior-designer-boca-raton/', '/interior-designer-sunny-isles/', '/projects/home-fl/']) {
+for (const route of ['/', '/interior-designer-boca-raton/', '/interior-designer-sunny-isles/', '/projects/home-fl/', '/beauty-salon-interior-design-miami/', '/hospitality-interior-design-miami/', '/turnkey-interior-design-miami/', '/design-express-miami/', '/pt/', '/es/', '/pt/design-de-interiores-turnkey-miami/', '/es/diseno-de-interiores-llave-en-mano-miami/', '/pt/mobiliar-apartamento-miami/', '/es/amueblar-apartamento-miami/']) {
   changedRoutes.set(route, '2026-11-28');
 }
 
