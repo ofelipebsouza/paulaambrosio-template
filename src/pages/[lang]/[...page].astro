@@ -1,0 +1,33 @@
+---
+import LocalizedEditorialLayout from '../../layouts/LocalizedEditorialLayout.astro';
+import { localizedPages, type LocalizedPage } from '../../lib/localized-pages';
+
+export function getStaticPaths() {
+  return localizedPages.map((page) => {
+    const [, lang, slug] = page.canonical.split('/');
+    return { params: { lang, page: slug || undefined }, props: { page } };
+  });
+}
+const { page } = Astro.props as { page: LocalizedPage };
+
+// Convert the draft's explicit relative links into safe text and anchors, never raw HTML.
+function links(text: string) {
+  const result: { text: string; href?: string }[] = [];
+  let cursor = 0;
+  for (const match of text.matchAll(/\[([^\]]+)\]\((\/[^)]+)\)/g)) {
+    if (match.index > cursor) result.push({ text: text.slice(cursor, match.index) });
+    result.push({ text: match[1], href: match[2] });
+    cursor = match.index + match[0].length;
+  }
+  if (cursor < text.length) result.push({ text: text.slice(cursor) });
+  return result;
+}
+---
+<LocalizedEditorialLayout page={page}>
+  {page.blocks.map((block) => block.type === 'h2' ? <h2>{block.text}</h2>
+    : block.type === 'h3' ? <h3>{block.text}</h3>
+    : block.type === 'ul' ? <ul>{block.items?.map((item) => <li>{item}</li>)}</ul>
+    : block.type === 'ol' ? <ol>{block.items?.map((item) => <li>{item}</li>)}</ol>
+    : <p>{links(block.text ?? '').map((part) => part.href ? <a href={part.href}>{part.text}</a> : part.text)}</p>
+  )}
+</LocalizedEditorialLayout>
