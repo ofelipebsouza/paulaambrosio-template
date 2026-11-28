@@ -31,12 +31,13 @@ const breadcrumbs: BreadcrumbEntry[] = [
 	{ name: location.data.title, url: path },
 ];
 const ctas = location.data.ctas;
+const locationSeoTitle = `Interior Designer in ${location.data.title} | Paula Ambrosio`;
 const linksToPenthouse = ['miami-beach', 'sunny-isles-beach', 'aventura', 'bal-harbour', 'surfside'].includes(location.id);
 
 ---
 
 <Layout
-	title={location.data.seoTitle ?? `Interior Designer in ${location.data.title} | Paula Ambrosio Interior Design`}
+	title={locationSeoTitle}
 	description={location.data.seoDescription ?? location.data.introduction}
 	canonical={path}
 	ogImage={ogImage}
@@ -57,7 +58,8 @@ const linksToPenthouse = ['miami-beach', 'sunny-isles-beach', 'aventura', 'bal-h
 				alt={location.data.imageAlt ?? `Interior design in ${location.data.title}, Florida`}
 				widths={[768, 1200, 1920]}
 				sizes="100vw"
-	loading="eager"
+				loading="eager"
+				fetchpriority="high"
 				quality={60}
 				decoding="async"
 				class="absolute inset-0 h-full w-full object-cover opacity-90"
@@ -83,14 +85,16 @@ const linksToPenthouse = ['miami-beach', 'sunny-isles-beach', 'aventura', 'bal-h
 
 		<section class="container-editorial grid gap-14 py-16 lg:grid-cols-12 lg:py-24">
 			<div class="lg:col-span-4">
-				<p class="eyebrow text-stone">The area</p>
+				<h2 class="eyebrow text-stone">The area</h2>
 				<p class="mt-4 text-lg leading-relaxed text-graphite">{location.data.introduction}</p>
 				{location.id !== 'coral-gables' && <div class="mt-10">
-					<p class="eyebrow text-stone">Services in {location.data.title}</p>
+					<h2 class="eyebrow text-stone">Services in {location.data.title}</h2>
 					<ul class="mt-4 space-y-2 text-sm text-graphite">
 						<li class="border-b border-sand pb-2"><a href={serviceUrl('turnkey-interior-design-miami')} class="hover:text-stone">Turnkey Interior Design</a></li>
 						<li class="border-b border-sand pb-2"><a href={serviceUrl('luxury-residential-interior-design-miami')} class="hover:text-stone">Luxury Residential Design</a></li>
-						{linksToPenthouse && <li class="border-b border-sand pb-2"><a href="/penthouse-interior-design-miami-beach/" class="hover:text-stone">Penthouse Interior Design in Miami Beach</a></li>}
+						{linksToPenthouse && <li class="border-b border-sand pb-2"><a href="/condo-renovation-interior-design-miami/" class="hover:text-stone">Condo Renovation Design</a></li>}
+						{location.id === 'miami-beach' && <li class="border-b border-sand pb-2"><a href="/penthouse-interior-design-miami-beach/" class="hover:text-stone">Penthouse Interior Design in Miami Beach</a></li>}
+						<li class="border-b border-sand pb-2"><a href="/millwork/" class="hover:text-stone">Custom Millwork</a></li>
 						<li class="border-b border-sand pb-2"><a href={serviceUrl('hospitality-interior-design-miami')} class="hover:text-stone">Hospitality Interior Design</a></li>
 					</ul>
 				</div>}
@@ -125,7 +129,7 @@ const linksToPenthouse = ['miami-beach', 'sunny-isles-beach', 'aventura', 'bal-h
 			<section class="container-editorial max-w-3xl pb-20">
 				<h2 class="font-display text-3xl">Frequently asked questions</h2>
 				<div class="mt-8">
-					<FAQ faqs={faqs} context={`location-${location.id}`} />
+					<FAQ faqs={faqs} context={`location-${location.id}`} questionHeadings={true} />
 				</div>
 			</section>
 		)}
