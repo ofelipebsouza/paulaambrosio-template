@@ -35,7 +35,7 @@ const {
 
 const canonicalUrl = buildCanonical(canonical);
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
-const titleTemplate = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+const titleTemplate = title.includes(SITE.name) || title.endsWith(` | ${SITE.shortName}`) ? title : `${title} | ${SITE.name}`;
 // One line. A newline inside the content attribute makes some crawlers drop the description.
 const metaDescription = description.replace(/\s+/g, ' ').trim();
 ---

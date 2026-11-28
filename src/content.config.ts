@@ -94,6 +94,7 @@ const journalCollection = defineCollection({
 			relatedServices: z.array(z.string()).default([]),
 			relatedLocations: z.array(z.string()).default([]),
 			relatedProjects: z.array(z.string()).default([]),
+			faqs: faqSchema.default([]),
 			canonical: z.string().url().optional(),
 			...seoFields,
 		}),
