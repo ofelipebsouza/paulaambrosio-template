@@ -54,6 +54,10 @@ export function organizationSchema() {
 		},
 		areaServed: [
 			'Miami',
+			'North Miami',
+			'Bay Harbor Islands',
+			'Key Biscayne',
+			'Hillsboro Beach',
 			'Miami Beach',
 			'Sunny Isles Beach',
 			'Aventura',
@@ -150,7 +154,7 @@ export function articleSchema(params: {
 		image: absoluteUrl(params.image),
 		datePublished: params.datePublished.toISOString(),
 		dateModified: (params.dateModified ?? params.datePublished).toISOString(),
-		author: { '@type': 'Person', name: params.author },
+		author: params.author === PERSON.name ? { '@type': 'Person', name: PERSON.name, url: absoluteUrl('/about/'), '@id': `${SITE.url}/#paula-ambrosio` } : { '@type': 'Person', name: params.author },
 		publisher: { '@id': `${SITE.url}/#organization` },
 		mainEntityOfPage: { '@id': absoluteUrl(params.path) },
 	};

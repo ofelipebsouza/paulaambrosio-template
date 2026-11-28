@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../config';
+import { localizedAlternates } from '../lib/localized-alternates';
 import { OG_BANNER, OG_BANNER_ALT } from '../lib/og';
 import { buildCanonical, schemaScript, organizationSchema, personSchema, websiteSchema } from '../lib/seo';
 import Header from '../components/Header.astro';
@@ -20,6 +21,7 @@ export interface Props {
 	ogImageAlt?: string;
 	noindex?: boolean;
 	compactFooter?: boolean;
+	language?: 'en' | 'pt-BR' | 'es-US';
 }
 
 const {
@@ -31,9 +33,12 @@ const {
 	ogImageAlt = OG_BANNER_ALT,
 	noindex = false,
 	compactFooter = false,
+	language = 'en',
 } = Astro.props;
 
 const canonicalUrl = buildCanonical(canonical);
+const alternates = localizedAlternates(canonicalUrl);
+const locale = language === 'pt-BR' ? 'pt_BR' : language === 'es-US' ? 'es_US' : SITE.locale;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
 const titleTemplate = title.includes(SITE.name) || title.endsWith(` | ${SITE.shortName}`) ? title : `${title} | ${SITE.name}`;
 // One line. A newline inside the content attribute makes some crawlers drop the description.
@@ -41,7 +46,7 @@ const metaDescription = description.replace(/\s+/g, ' ').trim();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={language}>
 	<head>
 		<GoogleTag />
 		<OpenAIPixel />
@@ -54,13 +59,14 @@ const metaDescription = description.replace(/\s+/g, ' ').trim();
 		<title>{titleTemplate}</title>
 		<meta name="description" content={metaDescription} />
 		<link rel="canonical" href={canonicalUrl} />
+		{alternates.map(({ lang, url }) => <link rel="alternate" hreflang={lang} href={url} />)}
 		{noindex && <meta name="robots" content="noindex, follow" />}
 		{!noindex && <meta name="robots" content="index, follow, max-image-preview:large" />}
 
 		<!-- Open Graph -->
 		<meta property="og:type" content={ogType} />
 		<meta property="og:site_name" content={SITE.name} />
-		<meta property="og:locale" content={SITE.locale} />
+		<meta property="og:locale" content={locale} />
 		<meta property="og:title" content={titleTemplate} />
 		<meta property="og:description" content={metaDescription} />
 		<meta property="og:url" content={canonicalUrl} />
@@ -106,13 +112,20 @@ const metaDescription = description.replace(/\s+/g, ' ').trim();
 			href="#main"
 			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-brass focus:px-4 focus:py-2 focus:text-ink"
 		>
-			Skip to content
+			{language === 'pt-BR' ? 'Pular para o conteúdo' : language === 'es-US' ? 'Saltar al contenido' : 'Skip to content'}
 		</a>
-		<Header />
+		<slot name="header"><Header /></slot>
 		<main id="main" class="flex-grow pt-16 lg:pt-20">
 			<slot />
 		</main>
-		<Footer compactFooter={compactFooter} />
+		{alternates.length > 0 && (
+			<nav class="container-editorial flex flex-wrap items-center justify-center gap-5 py-5 text-sm" aria-label={language === 'pt-BR' ? 'Idioma' : language === 'es-US' ? 'Idioma' : 'Language'}>
+				{alternates.filter((a) => a.lang !== 'x-default').map(({ lang, url }) => (
+					<a href={url} lang={lang} hreflang={lang} aria-current={url === canonicalUrl ? 'page' : undefined} class="underline decoration-brass underline-offset-4">{lang === 'pt-BR' ? 'Português' : lang === 'es-US' ? 'Español' : 'English'}</a>
+				))}
+			</nav>
+		)}
+		<slot name="footer"><Footer compactFooter={compactFooter} /></slot>
 		<Analytics />
 		<GoogleConsent />
 	</body>

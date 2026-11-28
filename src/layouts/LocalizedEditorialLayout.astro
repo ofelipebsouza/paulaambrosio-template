@@ -1,0 +1,94 @@
+---
+import Layout from './Layout.astro';
+import type { LocalizedPage } from '../lib/localized-pages';
+import Logo from '../components/ui/Logo.astro';
+import { Image } from 'astro:assets';
+import { SITE, MESSAGING } from '../config';
+import { schemaScript, faqSchema } from '../lib/seo';
+import homeImg from '../assets/projects/home-aa/web/04.webp';
+import turnkeyImg from '../assets/projects/home-fl/web/21.webp';
+import expressImg from '../assets/projects/home-s/web/01.webp';
+
+const { page } = Astro.props as { page: LocalizedPage };
+const pt = page.lang === 'pt-BR';
+const home = pt ? '/pt/' : '/es/';
+const turnkey = pt ? '/pt/design-de-interiores-turnkey-miami/' : '/es/diseno-de-interiores-llave-en-mano-miami/';
+const express = pt ? '/pt/mobiliar-apartamento-miami/' : '/es/amueblar-apartamento-miami/';
+const items = [
+  { href: home, text: pt ? 'Início' : 'Inicio' },
+  { href: turnkey, text: pt ? 'Projeto turnkey' : 'Llave en mano' },
+  { href: express, text: 'Design Express' },
+];
+const alt = page.kind === 'home'
+  ? (pt ? 'Entrada de residência em North Miami com painéis de carvalho, espelho e iluminação integrada' : 'Entrada de residencia en North Miami con paneles de roble, espejo e iluminación integrada')
+  : page.kind === 'turnkey'
+    ? (pt ? 'Sala de estar de residência em Delray Beach com assentos claros e painel de madeira' : 'Sala de residencia en Delray Beach con asientos claros y panel de madera')
+    : (pt ? 'Cozinha de residência em Boca Raton com ilha clara e armários integrados' : 'Cocina de residencia en Boca Raton con isla clara y armarios integrados');
+const image = page.kind === 'home' ? homeImg : page.kind === 'turnkey' ? turnkeyImg : expressImg;
+const caption = pt ? 'Referência do portfólio do studio' : 'Referencia del portafolio del estudio';
+const contact = pt ? 'Formulário de contato (em inglês)' : 'Formulario de contacto (en inglés)';
+const primary = pt ? 'Conversar pelo WhatsApp' : 'Conversar por WhatsApp';
+const uri = SITE.url + page.canonical;
+const faqStart = page.blocks.findIndex((b) => b.type === 'h2' && ['Perguntas frequentes', 'Preguntas frecuentes'].includes(b.text));
+const faqEnd = faqStart < 0 ? -1 : page.blocks.findIndex((b, i) => i > faqStart && b.type === 'h2');
+const faqs = faqStart < 0 ? [] : page.blocks.slice(faqStart + 1, faqEnd < 0 ? undefined : faqEnd).flatMap((b, i, a) => b.type === 'h3' && a[i + 1]?.type === 'p' ? [{ question: b.text, answer: a[i + 1].text ?? '' }] : []);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': uri,
+  url: uri,
+  name: page.title,
+  description: page.description,
+  inLanguage: page.lang,
+  isPartOf: { '@id': SITE.url + '/#website' },
+  about: { '@id': SITE.url + '/#organization' },
+};
+---
+<Layout title={page.seoTitle} description={page.description} canonical={page.canonical} language={page.lang}>
+  <Fragment slot="head" set:html={schemaScript(schema)} />
+  {faqs.length > 0 && <Fragment slot="head" set:html={schemaScript({ ...faqSchema(faqs), inLanguage: page.lang })} />}
+  <header slot="header" class="fixed inset-x-0 top-0 z-50 border-b border-sand/60 bg-bone/95">
+    <div class="container-editorial flex h-16 items-center justify-between gap-3 lg:h-20">
+      <a href={home} aria-label={SITE.name}><Logo variant="dark" class="h-5 w-auto lg:h-8" /></a>
+      <nav class="flex flex-wrap justify-end gap-x-4 gap-y-1 text-xs text-graphite sm:text-sm" aria-label={pt ? 'Navegação' : 'Navegación'}>
+        {items.map((item) => <a href={item.href} class="hover:underline" aria-current={item.href === page.canonical ? 'page' : undefined}>{item.text}</a>)}
+      </nav>
+    </div>
+  </header>
+  <article>
+    <section class="relative flex min-h-[55vh] items-end overflow-hidden bg-ink text-bone">
+      <Image src={image} alt={alt} widths={[768, 1200, 1920]} sizes="100vw" loading="eager" fetchpriority="high" quality={65} class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/55 to-ink/10" aria-hidden="true"></div>
+      <div class="relative container-editorial py-14 lg:py-24">
+        <p class="eyebrow text-bone/80">{SITE.name}</p>
+        <h1 class="font-display mt-4 max-w-3xl text-4xl leading-tight lg:text-6xl">{page.title}</h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed">{page.hero}</p>
+        <p class="mt-4 text-xs text-bone/75">{caption}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={MESSAGING.whatsapp} class="btn-primary btn-on-dark" target="_blank" rel="noopener noreferrer">{primary}</a>
+          <a href="/contact/" class="btn-secondary btn-on-dark">{contact}</a>
+        </div>
+      </div>
+    </section>
+    <div class="container-editorial py-16 lg:py-24">
+      <div class="prose-editorial mx-auto max-w-3xl text-graphite"><slot /></div>
+      <div class="mx-auto mt-10 flex max-w-3xl flex-wrap gap-3">
+        <a href={MESSAGING.whatsapp} class="btn-primary" target="_blank" rel="noopener noreferrer">{primary}</a>
+        <a href="/contact/" class="btn-secondary">{contact}</a>
+      </div>
+    </div>
+  </article>
+  <footer slot="footer" class="bg-ink text-bone">
+    <div class="container-editorial grid gap-8 py-12 md:grid-cols-2">
+      <div>
+        <Logo variant="light" class="h-8 w-auto" />
+        <address class="mt-5 space-y-2 text-sm not-italic text-bone/80"><p>{SITE.address}</p><p><a href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a></p><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></address>
+      </div>
+      <nav class="flex flex-col gap-3 text-sm text-bone/80" aria-label={pt ? 'Links do studio' : 'Enlaces del estudio'}>
+        {items.map((item) => <a href={item.href}>{item.text}</a>)}
+        <a href="/projects/">{pt ? 'Projetos (em inglês)' : 'Proyectos (en inglés)'}</a>
+        <a href="/privacy/">{pt ? 'Política de privacidade (em inglês)' : 'Política de privacidad (en inglés)'}</a>
+      </nav>
+    </div>
+  </footer>
+</Layout>
