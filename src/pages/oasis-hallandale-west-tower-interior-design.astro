@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import FAQ from '../components/ui/FAQ.astro';
+import { faqSchema, schemaScript, serviceSchema, webPageSchema } from '../lib/seo';
+
+const path = '/oasis-hallandale-west-tower-interior-design/';
+const city = '/interior-designer-aventura/';
+const heading = 'Interior Design for Oasis Hallandale West Tower Owners';
+const title = 'Oasis Hallandale West Tower Interior Design';
+const description = 'Independent interior design for Oasis Hallandale West Tower owners in Hallandale Beach, including furniture, custom millwork and move-in planning.';
+const breadcrumbs = [{ name: 'Locations', url: '/locations/' }, { name: 'Oasis Hallandale West Tower', url: path }];
+const packages = [
+  { name: 'Design + Furniture', text: 'A room-by-room furnishing plan that balances everyday dining, working, relaxing and entertaining within the actual floor plan.' },
+  { name: 'Design + Furniture + Custom Millwork', text: 'Coordinated furniture, entry storage, media cabinetry and closet interiors planned around existing finishes and approved measurements.' },
+  { name: 'Turnkey Arrival', text: 'Purchasing, receiving, assembly, approved installation and styling coordinated around the residence access confirmed by building management.' },
+];
+const faqs = [
+  { question: 'Can I start planning before I receive the keys?', answer: 'Yes. Send your current floor plan and finish schedule. We can develop preliminary selections and reserve final measurements and installation decisions until access is confirmed.' },
+  { question: 'How can I make my condo feel calm with a busy neighborhood outside?', answer: 'We can study privacy, daylight, acoustic comfort and storage using the actual orientation, window conditions and association requirements.' },
+  { question: 'Can I use one room for dining, work and entertaining?', answer: 'Depending on the layout, we can study flexible tables, task lighting, concealed charging and storage without interrupting the circulation path.' },
+];
+---
+<Layout {title} {description} canonical={path}>
+  <Fragment slot="head" set:html={schemaScript(webPageSchema({ path, title, description, breadcrumbs }))} />
+  <Fragment slot="head" set:html={schemaScript(serviceSchema({ path, name: heading, description, areaServed: ['Hallandale Beach'] }))} />
+  <Fragment slot="head" set:html={schemaScript(faqSchema(faqs))} />
+  <article>
+    <header class="border-b border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <Breadcrumbs items={breadcrumbs} />
+        <p class="eyebrow mt-8 text-stone">Hallandale Beach · Furniture and custom millwork</p>
+        <h1 class="font-display mt-4 max-w-4xl text-display">{heading}</h1>
+        <p class="mt-6 max-w-2xl text-lede text-slate">Create a calm, welcoming home inside a lively mixed-use destination. We help Oasis Hallandale West Tower owners plan furniture, everyday storage and installation around how their residence will actually be used.</p>
+        <a href="/contact/" class="btn-primary mt-8 inline-flex" data-analytics-event="cta_start_project" data-analytics-location="hero">Plan Your Residence</a>
+      </div>
+    </header>
+    <section aria-labelledby="layout-heading" class="container-editorial grid gap-10 py-16 lg:grid-cols-2 lg:py-24">
+      <div>
+        <h2 id="layout-heading" class="font-display text-4xl">Create a transition from city to home</h2>
+        <p class="mt-4 leading-relaxed text-slate">The <a href="https://hallandaleoasis.com/" class="underline underline-offset-4">official Oasis Hallandale overview</a> describes a mixed-use development with residential towers, shopping, restaurants and offices, alongside open residence layouts and generous balconies. A well-planned entry can help separate the activity outside from the quiet inside. Consider a compact landing surface for keys, a closed cabinet for bags and shoes, and a bench only where the entry width allows it. Select warm lighting that welcomes you without exposing private rooms to the entrance.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-4xl">Make one open room work throughout the day</h2>
+        <p class="mt-4 leading-relaxed text-slate">Define a dining area that can also accommodate occasional work, with outlets and lighting considered early. Study a table with flexible seating, compact task lighting and a place to put away a laptop at the end of the day. For the living area, test furniture depth, television placement and clear access to the balcony on the actual residence plan. Choose window treatments after evaluating the orientation, neighboring views and glare; coordinate approved hardware and fabric with the building requirements.</p>
+      </div>
+    </section>
+    <section aria-labelledby="access-heading" class="border-y border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <h2 id="access-heading" class="font-display text-4xl">Inventory finishes before ordering custom cabinetry</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">Request the actual West Tower finish and appliance schedule for your residence. Existing cabinetry, tile, countertop tones and closet conditions guide the materials we select for new furniture and storage. Avoid ordering fixed media walls or entry cabinetry from marketing drawings alone. After access is granted, verify ceiling height, wall conditions, outlets, door swings and ventilation before fabrication. Keep a separate list of ready-to-order furniture and items that depend on site measurements.</p>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">The development's published construction information is not a confirmation of keys or installation access for your individual home. Coordinate delivery windows, service elevator reservations, required documentation and contractor access directly with management. Set up a receiving sequence that brings the essentials in first, then approved millwork and final styling.</p>
+      </div>
+    </section>
+    <section aria-labelledby="packages-heading" class="container-editorial py-16 lg:py-24">
+      <h2 id="packages-heading" class="font-display text-4xl">Choose what you want us to handle</h2>
+      <div class="mt-8 grid gap-8 lg:grid-cols-3">
+        {packages.map(({ name, text }) => <div class="border-t border-sand pt-5"><h3 class="font-display text-2xl">{name}</h3><p class="mt-3 leading-relaxed text-slate">{text}</p></div>)}
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        <li><a href="/turnkey-interior-design-miami/" class="underline underline-offset-4">Turnkey Interior Design</a></li>
+        <li><a href="/millwork/" class="underline underline-offset-4">Custom Millwork</a></li>
+        <li><a href="/penthouse-interior-design-miami-beach/" class="underline underline-offset-4">Penthouse Interior Design</a></li>
+        <li><a href={city} class="underline underline-offset-4">Interior Design in nearby Aventura</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="faq-heading" class="container-editorial pb-16 lg:pb-24">
+      <h2 id="faq-heading" class="font-display text-3xl">Questions for owners</h2>
+      <div class="mt-7 max-w-3xl"><FAQ {faqs} context="oasis-hallandale-west-tower" /></div>
+    </section>
+    <section aria-labelledby="start-heading" class="border-t border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <h2 id="start-heading" class="font-display text-4xl">Make your West Tower residence feel like home</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">Share your current floor plan, finish schedule and the rooms you want to prioritize. We will help you determine which selections can begin now and which require confirmed site access.</p>
+        <a href="/contact/" class="btn-primary mt-7 inline-flex" data-analytics-event="cta_start_project" data-analytics-location="footer">Discuss Your Project</a>
+        <p class="mt-8 max-w-3xl text-sm text-slate">Paula Ambrosio Interior Design is an independent interior design studio and is not affiliated with the developer, sales team or condominium association of this building. Building names are used for identification only.</p>
+      </div>
+    </section>
+  </article>
+</Layout>
