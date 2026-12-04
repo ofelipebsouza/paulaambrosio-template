@@ -40,7 +40,12 @@ const canonicalUrl = buildCanonical(canonical);
 const alternates = localizedAlternates(canonicalUrl);
 const locale = language === 'pt-BR' ? 'pt_BR' : language === 'es-US' ? 'es_US' : SITE.locale;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${SITE.url}${ogImage}`;
-const titleTemplate = title.includes(SITE.name) || title.endsWith(` | ${SITE.shortName}`) ? title : `${title} | ${SITE.name}`;
+const normalizedTitle = title.endsWith(` | ${SITE.name}`)
+	? `${title.slice(0, -SITE.name.length)}${SITE.shortName}`
+	: title;
+const titleTemplate = normalizedTitle.includes(SITE.name) || normalizedTitle.endsWith(` | ${SITE.shortName}`)
+	? normalizedTitle
+	: `${normalizedTitle} | ${SITE.shortName}`;
 // One line. A newline inside the content attribute makes some crawlers drop the description.
 const metaDescription = description.replace(/\s+/g, ' ').trim();
 ---
