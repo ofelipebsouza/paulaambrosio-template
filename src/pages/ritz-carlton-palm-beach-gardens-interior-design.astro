@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import FAQ from '../components/ui/FAQ.astro';
+import { faqSchema, schemaScript, serviceSchema, webPageSchema } from '../lib/seo';
+
+const path = '/ritz-carlton-palm-beach-gardens-interior-design/';
+const title = 'Ritz-Carlton Palm Beach Gardens Interior Design';
+const heading = 'Interior Design for The Ritz-Carlton Residences, Palm Beach Gardens';
+const description = 'Independent interior design for owners in Palm Beach Gardens: furniture, custom millwork, flexible dens, waterfront terraces and turnkey move-in planning.';
+const breadcrumbs = [{ name: 'Locations', url: '/locations/' }, { name: 'Ritz-Carlton Palm Beach Gardens', url: path }];
+const packages = [
+  { name: 'Design + Furniture', text: 'A tailored layout, furnishings, rugs and decorative lighting that respect the residence’s existing architecture and water views.' },
+  { name: 'Design + Furniture + Custom Millwork', text: 'Furnishings with custom storage, workspaces, media cabinetry and wardrobe organization, subject to confirmed measurements and building requirements.' },
+  { name: 'Turnkey Arrival', text: 'A phased plan for procurement, receiving, permitted installation and final styling, coordinated around confirmed residence access.' },
+];
+const faqs = [
+  { question: 'How can I use the den without dedicating it to one purpose?', answer: 'Begin with your usual work and guest routines. A desk, concealed storage and flexible seating can serve several functions when the room dimensions, electrical locations and clearance allow.' },
+  { question: 'Should I replace the original kitchen cabinetry and finishes?', answer: 'Not necessarily. Review the actual finish schedule and condition first. Furniture, lighting, hardware choices where permitted, and supplementary millwork can complement existing materials without unnecessary replacement.' },
+  { question: 'Can furnishings be planned before I receive access to my residence?', answer: 'Yes. Current floor plans and finish schedules support preliminary selections. Confirm access, actual dimensions, delivery paths and building approvals before final orders or fabrication.' },
+  { question: 'How should terrace furnishings be selected?', answer: 'Plan for exposure, sun, privacy, wind, maintenance and clear access to doors and drainage. Confirm the applicable condominium rules and any restrictions on fastening or outdoor modifications.' },
+];
+---
+<Layout {title} {description} canonical={path}>
+  <Fragment slot="head" set:html={schemaScript(webPageSchema({ path, title, description, breadcrumbs }))} />
+  <Fragment slot="head" set:html={schemaScript(serviceSchema({ path, name: heading, description, areaServed: ['Palm Beach Gardens'] }))} />
+  <Fragment slot="head" set:html={schemaScript(faqSchema(faqs))} />
+  <article>
+    <header class="border-b border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <Breadcrumbs items={breadcrumbs} />
+        <p class="eyebrow mt-8 text-stone">Palm Beach Gardens · Intracoastal residences</p>
+        <h1 class="font-display mt-4 max-w-4xl text-display">{heading}</h1>
+        <p class="mt-6 max-w-2xl text-lede text-slate">Design a waterfront home for the way you live, not just the way it looks. Our independent studio helps owners plan furnishings, flexible work and guest spaces, custom millwork and outdoor rooms that complement the residence’s existing finishes and expansive views.</p>
+        <a href="/contact/" class="btn-primary mt-8 inline-flex" data-analytics-event="cta_start_project" data-analytics-location="hero">Plan Your Residence</a>
+      </div>
+    </header>
+    <section aria-labelledby="layout-heading" class="container-editorial grid gap-10 py-16 lg:grid-cols-2 lg:py-24">
+      <div>
+        <h2 id="layout-heading" class="font-display text-4xl">Give generous living spaces a human scale</h2>
+        <p class="mt-4 leading-relaxed text-slate">The <a href="https://theresidencespalmbeachgardens.com/residences/" class="underline underline-offset-4">official residence plans</a> describe three- to five-bedroom layouts with office or den space, approximately 2,875 to 5,120 square feet of interior area, and substantial terraces. Large rooms still need careful proportions. Map the paths between the kitchen, dining area, seating and terrace before choosing a sectional or dining table. Position conversation groups to preserve the water view without turning every seat toward the glass. Layer lighting for reading, art and dining so the home feels intimate after sunset.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-4xl">Make the den useful every day</h2>
+        <p class="mt-4 leading-relaxed text-slate">A separate den offers more than another television room. For seasonal residents or frequent travelers, it can become a quiet workspace with charging and file storage, or a place to read and welcome occasional guests. Review doorway positions, acoustic privacy and power outlets before specifying a built-in desk. If the room serves more than one purpose, use closed cabinetry, comfortable seating and flexible furniture rather than filling the space with permanent pieces. The plan should reflect your own daily routine and remain adaptable over time.</p>
+      </div>
+    </section>
+    <section aria-labelledby="finishes-heading" class="border-y border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <h2 id="finishes-heading" class="font-display text-4xl">Work with the kitchen and wet bar as a starting point</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">The published residence specifications describe natural stone, wood cabinetry, premium appliances and kitchens connected to living spaces and wet bars. Compare your actual finish schedule and samples before selecting complementary materials. A dining table or bar stool can pick up the warmth of the cabinetry without matching every surface. Consider a service station, storage for glassware, or a discrete media wall where the plan allows. Changes to fixed cabinetry, electrical or plumbing depend on the applicable approvals and coordination with qualified professionals.</p>
+        <h2 class="font-display mt-12 text-3xl">Design terraces for morning and evening use</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">Some published plans include particularly deep terraces, while others have different exposure and circulation needs. Make outdoor furniture decisions for the dimensions and orientation of your own home. Leave a comfortable route from the doors to dining and lounge zones, protect access to drainage, and choose materials suited to sun, salt air and wind. Consider how you will store cushions during extended absences. For grand terraces, distinct seating zones can create intimacy without losing the open waterfront outlook.</p>
+        <h2 class="font-display mt-12 text-3xl">Prepare for arrival without assuming access</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">An <a href="https://theresidencespalmbeachgardens.com/amenities-come-to-life/" class="underline underline-offset-4">October 2026 official update</a> reported that the property was preparing for its first residents. An update about the property does not establish an individual owner's access date. Before purchasing oversized furnishings or releasing custom millwork for fabrication, confirm measurements, elevator and receiving logistics, insurance documentation, building guidelines and the actual possession schedule. Our team can plan procurement and installation in stages around that information.</p>
+      </div>
+    </section>
+    <section aria-labelledby="packages-heading" class="container-editorial py-16 lg:py-24">
+      <h2 id="packages-heading" class="font-display text-4xl">Choose the right level of support</h2>
+      <div class="mt-8 grid gap-8 lg:grid-cols-3">
+        {packages.map(({ name, text }) => <div class="border-t border-sand pt-5"><h3 class="font-display text-2xl">{name}</h3><p class="mt-3 leading-relaxed text-slate">{text}</p></div>)}
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        <li><a href="/turnkey-interior-design-miami/" class="underline underline-offset-4">Turnkey Interior Design</a></li>
+        <li><a href="/millwork/" class="underline underline-offset-4">Custom Millwork</a></li>
+        <li><a href="/penthouse-interior-design-miami-beach/" class="underline underline-offset-4">Penthouse Interior Design</a></li>
+        <li><a href="/interior-designer-palm-beach/" class="underline underline-offset-4">Interior Design in nearby Palm Beach</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="faq-heading" class="container-editorial pb-16 lg:pb-24">
+      <h2 id="faq-heading" class="font-display text-3xl">Questions for Palm Beach Gardens residence owners</h2>
+      <div class="mt-7 max-w-3xl"><FAQ {faqs} context="ritz-carlton-palm-beach-gardens" questionHeadings={true} /></div>
+    </section>
+    <section aria-labelledby="start-heading" class="border-t border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <h2 id="start-heading" class="font-display text-4xl">Start with your individual residence plan</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">Share your current floor plan, included finishes, existing furniture and the way you intend to use the home. We can help identify the priorities that can be planned now and the decisions that depend on verified access and dimensions.</p>
+        <a href="/contact/" class="btn-primary mt-7 inline-flex" data-analytics-event="cta_start_project" data-analytics-location="footer">Discuss Your Project</a>
+        <p class="mt-8 max-w-3xl text-sm text-slate">Paula Ambrosio Interior Design is an independent interior design studio and is not affiliated with the developer, sales team or condominium association of this building. Building names are used for identification only.</p>
+      </div>
+    </section>
+  </article>
+</Layout>
