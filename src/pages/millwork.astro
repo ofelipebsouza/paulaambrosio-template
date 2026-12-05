@@ -180,7 +180,15 @@ const projectTitles = Object.fromEntries(projects.map((project) => [project.id, 
 const faqs = [
 	{
 		question: 'What can custom millwork include?',
-		answer: 'Depending on the room, custom millwork can include media walls, libraries, display shelving, bars, wardrobes, home offices, storage walls and cabinetry for hospitality or commercial interiors. The scope begins with what the space needs to hold and how it needs to feel.',
+		answer: 'Depending on the room, custom millwork can include kitchen cabinetry, bathroom vanities, closets, media walls, libraries, display shelving, bars, home offices, wall paneling and cabinetry for hospitality or commercial interiors. The scope begins with what the space needs to hold and how it needs to feel.',
+	},
+	{
+		question: 'Do you work with custom carpenters and cabinetmakers in Miami?',
+		answer: 'Yes. Our studio develops the design, layout and material specifications, and can coordinate fabrication and installation with project partners according to the agreed scope. If the work requires a licensed contractor, we collaborate with the appropriate professionals. We do not offer general carpentry repairs as a standalone service.',
+	},
+	{
+		question: 'Can you plan custom cabinetry for a condo renovation?',
+		answer: 'Yes. We review the room and building requirements, including existing finishes, site measurements, delivery and elevator access, and required project documentation. Final fabrication and installation depend on confirmed dimensions, approvals and the agreed responsibilities.',
 	},
 	{
 		question: 'Can you coordinate millwork with my architect or contractor?',
@@ -202,7 +210,7 @@ const faqs = [
 
 const breadcrumbs: BreadcrumbEntry[] = [{ name: 'Millwork', url: '/millwork' }];
 const description =
-	'Custom millwork in Miami for media walls, libraries, bars and built in storage. Explore cabinetry designed to fit your room and routines.';
+	'Custom millwork and cabinetry in Miami, including kitchens, closets, bathroom vanities, media walls and built-in storage. Design and fabrication coordination.';
 const pageTitle = 'Custom Millwork and Cabinetry in Miami';
 const pagePath = '/millwork';
 ---
@@ -249,7 +257,7 @@ const pagePath = '/millwork';
 			<div class="container-editorial relative -mt-3 lg:-mt-8">
 				<p class="eyebrow text-stone">Custom millwork · Miami &amp; South Florida</p>
 				<h1 id="millwork-hero-title" class="font-display mx-auto mt-4 max-w-5xl text-5xl leading-[0.98] tracking-[-0.025em] text-ink sm:text-6xl lg:text-[5.75rem]">Custom Millwork<br /><span class="italic">in Miami</span></h1>
-				<p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate sm:text-lg">We design custom cabinetry, media walls and built in storage for Miami homes. We plan the materials, lighting and hardware together so each piece fits the room and how you use it.</p>
+				<p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate sm:text-lg">We design custom cabinetry, media walls, closets and built-in storage for Miami homes. We plan materials, lighting and hardware together and coordinate custom carpentry with project partners so each piece fits the room and how you use it.</p>
 				<div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
 					<a href="/contact/" class="btn-primary cursor-pointer" data-analytics-event="cta_start_project" data-analytics-location="millwork_hero">Discuss Your Project <svg viewBox="0 0 1024 1024" fill="currentColor" class="ml-1 inline-block h-4 w-4 shrink-0 align-middle" aria-hidden="true">{iconPaths('arrow-right').map((path) => <path d={path} />)}</svg></a>
 					<a href="#millwork-work" class="btn-secondary">Explore selected work <svg viewBox="0 0 1024 1024" fill="currentColor" class="ml-1 inline-block h-4 w-4 shrink-0 align-middle" aria-hidden="true">{iconPaths('arrow-down').map((path) => <path d={path} />)}</svg></a>
@@ -353,6 +361,48 @@ const pagePath = '/millwork';
 							<p class="mt-3 text-sm leading-relaxed text-slate">{item.body}</p>
 						</div>
 					))}
+				</div>
+			</div>
+		</section>
+
+		<section class="border-b border-sand bg-bone py-16 lg:py-24" aria-labelledby="millwork-cabinetry">
+			<div class="container-editorial">
+				<p class="eyebrow text-stone">Custom cabinetry and woodwork</p>
+				<h2 id="millwork-cabinetry" class="font-display mt-5 max-w-3xl text-4xl lg:text-5xl">Designed for the rooms you use most.</h2>
+				<p class="mt-5 max-w-3xl text-lede text-slate">A custom-made millwork project can begin with a kitchen, vanity, closet or wall. The right layout balances storage, materials, hardware and clearances before a cabinetmaker prepares the final fabrication details.</p>
+				<div class="mt-10 grid gap-8 sm:grid-cols-2">
+					<div class="border-t border-sand pt-5">
+						<h3 class="font-display text-2xl">Custom kitchen cabinetry</h3>
+						<p class="mt-3 leading-relaxed text-slate">Plan the cabinetry around appliances, preparation space, pantry storage and everyday access. Deep drawers, pull-outs and integrated panels can keep an open kitchen visually calm.</p>
+						<a href="/spaces/kitchen/" class="mt-4 inline-block text-coffee underline underline-offset-4">Explore kitchen design</a>
+						<a href="/projects/home-s/" class="mt-4 block text-coffee underline underline-offset-4">See a Boca Raton condo example</a>
+					</div>
+					<div class="border-t border-sand pt-5">
+						<h3 class="font-display text-2xl">Bathroom vanities</h3>
+						<p class="mt-3 leading-relaxed text-slate">Coordinate drawer space, plumbing clearances, mirrors, lighting and moisture-appropriate finishes. A well-planned vanity gives daily essentials a place without compromising access.</p>
+						<a href="/spaces/bathroom/" class="mt-4 inline-block text-coffee underline underline-offset-4">Explore bathroom design</a>
+					</div>
+					<div class="border-t border-sand pt-5">
+						<h3 class="font-display text-2xl">Custom closets and wardrobes</h3>
+						<p class="mt-3 leading-relaxed text-slate">Organize hanging space, shoes, drawers and shelves around what you own, with attention to lighting, reach and comfortable circulation rather than a one-size-fits-all layout.</p>
+						<a href="/spaces/closet/" class="mt-4 inline-block text-coffee underline underline-offset-4">Explore closet design</a>
+					</div>
+					<div class="border-t border-sand pt-5">
+						<h3 class="font-display text-2xl">Wood paneling and built-in cabinets</h3>
+						<p class="mt-3 leading-relaxed text-slate">Design wall elevations with consistent grain, intentional joints and discreet access to media or services. Coordinate the paneling with doors, electrical locations and adjacent finishes.</p>
+						<a href="/projects/home-ka/" class="mt-4 inline-block text-coffee underline underline-offset-4">See a Miami oak millwork residence</a>
+					</div>
+				</div>
+				<div class="mt-12 border-t border-sand pt-7">
+					<h3 class="font-display text-2xl">Planning custom carpentry for a South Florida residence</h3>
+					<p class="mt-4 max-w-3xl leading-relaxed text-slate">From our North Miami studio, we work with owners across Miami, Aventura, Bal Harbour and Sunny Isles Beach. In condos, start by confirming site measurements, freight elevator dimensions, delivery access, permitted working hours and building documentation. Our studio develops the millwork design and specifications, and coordinates fabrication and installation with project partners as agreed. Required construction approvals and licensed work are coordinated with the appropriate professionals.</p>
+					<ul class="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+						<li><a href="/interior-design-miami/" class="text-coffee underline underline-offset-4">Miami</a></li>
+						<li><a href="/interior-designer-aventura/" class="text-coffee underline underline-offset-4">Aventura</a></li>
+						<li><a href="/interior-designer-bal-harbour/" class="text-coffee underline underline-offset-4">Bal Harbour</a></li>
+						<li><a href="/interior-designer-sunny-isles/" class="text-coffee underline underline-offset-4">Sunny Isles Beach</a></li>
+						<li><a href="/condo-renovation-interior-design-miami/" class="text-coffee underline underline-offset-4">Condo renovation design</a></li>
+					</ul>
 				</div>
 			</div>
 		</section>
@@ -466,7 +516,7 @@ const pagePath = '/millwork';
 				<h2 id="millwork-faq" class="font-display mt-5 text-5xl leading-[0.98]">Before the first conversation.</h2>
 				<p class="mt-6 text-sm leading-relaxed text-slate">A few practical answers about scope, collaboration and where a millwork brief can begin.</p>
 			</div>
-			<div class="lg:col-span-7 lg:col-start-6 millwork-reveal"><FAQ faqs={faqs} context="millwork" /></div>
+			<div class="lg:col-span-7 lg:col-start-6 millwork-reveal"><FAQ faqs={faqs} context="millwork" questionHeadings={true} /></div>
 		</section>
 	</article>
 
