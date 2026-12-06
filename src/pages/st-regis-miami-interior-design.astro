@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import FAQ from '../components/ui/FAQ.astro';
+import { faqSchema, schemaScript, serviceSchema, webPageSchema } from '../lib/seo';
+
+const path = '/st-regis-miami-interior-design/';
+const title = 'St. Regis Residences Miami Interior Design';
+const heading = 'Interior Design for The St. Regis Residences, Miami';
+const description = 'Independent South Brickell interior design for St. Regis residence owners: furniture, custom cabinetry, art, window treatments and turnkey arrival planning.';
+const breadcrumbs = [{ name: 'Locations', url: '/locations/' }, { name: 'St. Regis Residences Miami', url: path }];
+const packages = [
+  { name: 'Design + Furniture', text: 'A personalized layout, furnishings, textiles, art placement and decorative lighting that complement the residence’s architecture.' },
+  { name: 'Design + Furniture + Custom Millwork', text: 'Furniture and owner-specific wardrobe, media, library and service storage designed around verified dimensions and existing finishes.' },
+  { name: 'Turnkey Arrival', text: 'A coordinated purchasing, receiving, delivery and styling plan that respects verified access, building requirements and the agreed installation scope.' },
+];
+const faqs = [
+  { question: 'Can I keep the original kitchen and bathroom finishes?', answer: 'Yes. Review the finishes and condition first. Furnishings, artwork, textiles and complementary cabinetry can personalize the home without replacing fixtures that already meet your needs.' },
+  { question: 'How can I personalize a residence with a private elevator entry?', answer: 'For layouts that include one, plan the entry as a transition from arrival to the main living space. Confirm clearances before adding a console, seating, artwork or storage, and keep required access paths unobstructed.' },
+  { question: 'Can I plan furnishings before receiving keys?', answer: 'Current plans and finish schedules can support preliminary layouts and selections. Final measurements, access dates, delivery routes and required approvals should be confirmed before fabrication or oversized orders.' },
+  { question: 'Can you design a wardrobe or media wall around existing finishes?', answer: 'We can design supplementary custom millwork around your individual needs, subject to verified dimensions, approved scope, existing utilities and applicable building requirements.' },
+];
+---
+<Layout {title} {description} canonical={path}>
+  <Fragment slot="head" set:html={schemaScript(webPageSchema({ path, title, description, breadcrumbs }))} />
+  <Fragment slot="head" set:html={schemaScript(serviceSchema({ path, name: heading, description, areaServed: ['Miami', 'South Brickell'] }))} />
+  <Fragment slot="head" set:html={schemaScript(faqSchema(faqs))} />
+  <article>
+    <header class="border-b border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <Breadcrumbs items={breadcrumbs} />
+        <p class="eyebrow mt-8 text-stone">South Brickell · 1809 Brickell Avenue</p>
+        <h1 class="font-display mt-4 max-w-4xl text-display">{heading}</h1>
+        <p class="mt-6 max-w-2xl text-lede text-slate">Make a bayfront residence distinctly yours while respecting the architecture and finishes already considered for the home. Our independent studio plans furniture, art, custom millwork and a coordinated arrival around your own routines.</p>
+        <a href="/contact/" class="btn-primary mt-8 inline-flex" data-analytics-event="cta_start_project" data-analytics-location="hero">Plan Your Residence</a>
+      </div>
+    </header>
+    <section aria-labelledby="arrival-heading" class="container-editorial grid gap-10 py-16 lg:grid-cols-2 lg:py-24">
+      <div>
+        <h2 id="arrival-heading" class="font-display text-4xl">Make the arrival feel like your home</h2>
+        <p class="mt-4 leading-relaxed text-slate">The <a href="https://miamisrr.com/residences/" class="underline underline-offset-4">official residence information</a> describes interiors by Rockwell Group and private elevator foyers in selected layouts. An entry can introduce your collection and material palette before the bay view becomes the focus. Choose artwork, a console or discreet storage only after checking the actual clearances. In residences with a more direct entry, a rug or furniture arrangement may create a distinct transition without adding a permanent partition.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-4xl">Let the original finishes inform the palette</h2>
+        <p class="mt-4 leading-relaxed text-slate">Published specifications include Italian kitchen cabinetry, stone surfaces and integrated appliances. Rather than redesigning a new kitchen by default, compare the delivered finish samples against furniture woods, metal accents and upholstery. Coordinate the dining table, stools and living room storage as one composition. Specify window treatments that address glare and privacy without obscuring the bay, and review decorative lighting with the existing lighting controls.</p>
+      </div>
+    </section>
+    <section aria-labelledby="personalize-heading" class="border-y border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <h2 id="personalize-heading" class="font-display text-4xl">Personalize the spaces that support your daily life</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">The residence information describes generous primary-bedroom closets and a dedicated beverage area. Plan storage around the way you dress, travel and prepare for the day. A wardrobe may need space for luggage, accessories and longer garments as well as everyday clothing. A media wall, library or supplementary cabinet can reflect the same material palette without replacing existing fittings. Review hardware, power and ventilation requirements with the appropriate specialists before releasing drawings for fabrication.</p>
+        <h2 class="font-display mt-12 text-3xl">Plan the terrace as a separate living room</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">The published collection includes single-level and multi-level layouts, with different outdoor arrangements. Plan furniture for your individual terrace orientation, sun and wind exposure. A seating group should allow doors to operate fully and leave access to drainage. For a multi-level home, carry a consistent material language between floors while allocating practical storage and lighting for each level. Confirm the building's restrictions on outdoor attachments and modifications.</p>
+        <h2 class="font-display mt-12 text-3xl">Prepare a furniture and delivery plan before access</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">Start with the current floor plan, finish schedule and existing pieces you intend to keep. Confirm actual room measurements, receiving procedures, elevator dimensions, delivery paths, insurance documentation and work rules before committing to fixed-size cabinetry or oversized furniture. Do not assume access or possession from construction progress or a published marketing timeline. We coordinate design decisions and procurement around the information available for your residence.</p>
+      </div>
+    </section>
+    <section aria-labelledby="packages-heading" class="container-editorial py-16 lg:py-24">
+      <h2 id="packages-heading" class="font-display text-4xl">Choose the right level of support</h2>
+      <div class="mt-8 grid gap-8 lg:grid-cols-3">
+        {packages.map(({ name, text }) => <div class="border-t border-sand pt-5"><h3 class="font-display text-2xl">{name}</h3><p class="mt-3 leading-relaxed text-slate">{text}</p></div>)}
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        <li><a href="/turnkey-interior-design-miami/" class="underline underline-offset-4">Turnkey Interior Design</a></li>
+        <li><a href="/millwork/" class="underline underline-offset-4">Custom Millwork</a></li>
+        <li><a href="/penthouse-interior-design-miami-beach/" class="underline underline-offset-4">Penthouse Interior Design</a></li>
+        <li><a href="/interior-design-miami/" class="underline underline-offset-4">Interior Design in Miami</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="faq-heading" class="container-editorial pb-16 lg:pb-24">
+      <h2 id="faq-heading" class="font-display text-3xl">Questions for South Brickell residence owners</h2>
+      <div class="mt-7 max-w-3xl"><FAQ {faqs} context="st-regis-miami" questionHeadings={true} /></div>
+    </section>
+    <section aria-labelledby="start-heading" class="border-t border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <h2 id="start-heading" class="font-display text-4xl">Start with your own residence plan</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">Share your current layout, priorities, finish information and intended use of the home. We can help identify the furnishings and custom elements to plan now and the decisions to confirm once your residence is available.</p>
+        <a href="/contact/" class="btn-primary mt-7 inline-flex" data-analytics-event="cta_start_project" data-analytics-location="footer">Discuss Your Project</a>
+        <p class="mt-8 max-w-3xl text-sm text-slate">Paula Ambrosio Interior Design is an independent interior design studio and is not affiliated with the developer, sales team or condominium association of this building. Building names are used for identification only.</p>
+      </div>
+    </section>
+  </article>
+</Layout>
