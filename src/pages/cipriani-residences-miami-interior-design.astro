@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import FAQ from '../components/ui/FAQ.astro';
+import { faqSchema, schemaScript, serviceSchema, webPageSchema } from '../lib/seo';
+
+const path = '/cipriani-residences-miami-interior-design/';
+const title = 'Cipriani Residences Miami Interior Design';
+const heading = 'Interior Design for Cipriani Residences Miami';
+const description = 'Independent Brickell interior design for Cipriani residence owners: furniture layouts, custom storage, terrace planning and coordinated move-in preparation.';
+const breadcrumbs = [{ name: 'Locations', url: '/locations/' }, { name: 'Cipriani Residences Miami', url: path }];
+const faqs = [
+  { question: 'How should I furnish a curved great room?', answer: 'Start with the actual plan and glass line, then compose seating around the conversation and view rather than the perimeter. Verify circulation, rug dimensions and window treatment clearances.' },
+  { question: 'Can I keep the Italian kitchen cabinetry?', answer: 'Yes. Review the finish schedule and delivered condition before selecting complementary furniture, hardware finishes or additional storage. Existing equipment and finishes can be retained when they meet your needs.' },
+  { question: 'What if my residence includes a developer furniture package?', answer: 'Review the items, scope and dimensions before ordering anything else. An independent design plan can fill gaps or personalize the home with art, textiles and complementary furnishings.' },
+  { question: 'When should I order furniture or custom millwork?', answer: 'Preliminary planning can start with current plans, but confirm access, final measurements, building requirements and delivery logistics before fabrication or oversized orders. The published occupancy schedule does not guarantee an individual closing or access date.' },
+];
+---
+<Layout {title} {description} canonical={path}>
+  <Fragment slot="head" set:html={schemaScript(webPageSchema({ path, title, description, breadcrumbs }))} />
+  <Fragment slot="head" set:html={schemaScript(serviceSchema({ path, name: heading, description, areaServed: ['Miami', 'Brickell'] }))} />
+  <Fragment slot="head" set:html={schemaScript(faqSchema(faqs))} />
+  <article>
+    <header class="border-b border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <Breadcrumbs items={breadcrumbs} />
+        <p class="eyebrow mt-8 text-stone">Brickell · 1420 South Miami Avenue</p>
+        <h1 class="font-display mt-4 max-w-4xl text-display">{heading}</h1>
+        <p class="mt-6 max-w-2xl text-lede text-slate">An Italian-inspired residence should still feel like your own home. Our independent Miami studio helps owners plan furnishings, custom millwork and the practical details of arrival around the apartment's distinctive architecture.</p>
+        <a href="/contact/" class="btn-primary mt-8 inline-flex" data-analytics-event="cta_start_project" data-analytics-location="hero">Plan Your Residence</a>
+      </div>
+    </header>
+    <section aria-labelledby="great-room" class="container-editorial grid gap-10 py-16 lg:grid-cols-2 lg:py-24">
+      <div>
+        <h2 id="great-room" class="font-display text-4xl">Furniture for a gently curved great room</h2>
+        <p class="mt-4 leading-relaxed text-slate">The <a href="https://ciprianiresidencesmiami.com/residences/" class="underline underline-offset-4">official residence information</a> describes ten-foot great-room ceilings, a curved facade and terraces accessible from living rooms and primary bedrooms. Work with the curve rather than crowding it: position a seating group to preserve the view and create a clear path to the terrace. A floating sofa, rounded lounge chair and properly scaled rug can define a room without forcing rectangular furniture against the glass. Verify clearances on the actual plan.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-4xl">Complement the Italian kitchen, not compete with it</h2>
+        <p class="mt-4 leading-relaxed text-slate">Published specifications describe high-gloss Italian cabinetry and integrated kitchen appliances. Start with the actual delivered finish samples. Select stools, a dining table and storage pieces that relate to the cabinetry without repeating its sheen everywhere. If you entertain often, reserve space for table linens, serving ware and glassware. A supplementary cabinet may provide a quiet transition between the kitchen and dining area, subject to the approved layout and installation requirements.</p>
+      </div>
+    </section>
+    <section class="border-y border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <h2 class="font-display text-4xl">Plan for indoor and outdoor entertaining</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">The developer describes in-residence dining and private dining facilities on its <a href="https://ciprianiresidencesmiami.com/amenities/" class="underline underline-offset-4">amenities page</a>. Whether you host dinner at home or spend evenings outside, plan flexible seating, storage for occasional entertaining and lighting suited to daily use. On the terrace, confirm exposure to sun, wind, drainage and building policies before choosing outdoor furniture. Keep doors and required access paths clear.</p>
+        <h2 class="font-display mt-12 text-3xl">Personal wardrobe planning and quiet storage</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">Published layouts include walk-in wardrobes. Review the actual wardrobe dimensions before deciding on drawers, shoe storage, hanging lengths, luggage space and accessories. For secondary residences, consider a dedicated owner's storage area and a place for guests to unpack. Design additional millwork around the original finishes, lighting, ventilation and applicable building requirements, rather than assuming existing cabinetry must be removed.</p>
+        <h2 class="font-display mt-12 text-3xl">Review the Canaletto Collection options</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">The <a href="https://ciprianiresidencesmiami.com/canalettocollection/" class="underline underline-offset-4">official collection information</a> describes optional furniture collections and upgraded finishes for selected residences. If your home includes or qualifies for these options, bring the current scope and specifications to your design consultation. We can identify where complementary art, textiles or custom storage would add personal character without duplicating items already purchased.</p>
+        <h2 class="font-display mt-12 text-3xl">A coordinated arrival, with dates confirmed by your building</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">The official site currently indicates anticipated occupancy in summer 2027. Treat this as a developer estimate, not a confirmed closing or key date. Gather the latest plan and finish schedule, decide what furnishings to retain, then confirm unit access, final dimensions, freight elevator and receiving arrangements, insurance and required approvals before committing to fabrication or oversized pieces. We can coordinate the agreed procurement, delivery and final styling scope as those details become available.</p>
+      </div>
+    </section>
+    <section class="container-editorial py-16 lg:py-24">
+      <h2 class="font-display text-4xl">Design services for Brickell residences</h2>
+      <div class="mt-8 grid gap-8 lg:grid-cols-3">
+        <div class="border-t border-sand pt-5"><h3 class="font-display text-2xl">Design + Furniture</h3><p class="mt-3 leading-relaxed text-slate">Space planning, furniture selections, window treatments, decorative lighting and art placement.</p></div>
+        <div class="border-t border-sand pt-5"><h3 class="font-display text-2xl">Design + Custom Millwork</h3><p class="mt-3 leading-relaxed text-slate">Supplementary wardrobe, media and entertaining storage based on verified finishes and measurements.</p></div>
+        <div class="border-t border-sand pt-5"><h3 class="font-display text-2xl">Turnkey Arrival</h3><p class="mt-3 leading-relaxed text-slate">Coordinated furnishings, receiving, delivery and styling within the approved scope and building rules.</p></div>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        <li><a href="/turnkey-interior-design-miami/" class="underline underline-offset-4">Turnkey Interior Design</a></li>
+        <li><a href="/millwork/" class="underline underline-offset-4">Custom Millwork</a></li>
+        <li><a href="/penthouse-interior-design-miami-beach/" class="underline underline-offset-4">Penthouse Interior Design</a></li>
+        <li><a href="/interior-design-miami/" class="underline underline-offset-4">Interior Design in Miami</a></li>
+      </ul>
+    </section>
+    <section class="container-editorial pb-16 lg:pb-24">
+      <h2 class="font-display text-3xl">Questions from Cipriani residence owners</h2>
+      <div class="mt-7 max-w-3xl"><FAQ {faqs} context="cipriani-miami" questionHeadings={true} /></div>
+    </section>
+    <section class="border-t border-sand bg-linen py-16 lg:py-24">
+      <div class="container-editorial">
+        <h2 class="font-display text-4xl">Start with your residence plan</h2>
+        <p class="mt-4 max-w-3xl leading-relaxed text-slate">Share your current floor plan, finish specifications, intended use and furnishing priorities. We will help identify which decisions can be made in advance and which require verified access.</p>
+        <a href="/contact/" class="btn-primary mt-7 inline-flex" data-analytics-event="cta_start_project" data-analytics-location="footer">Discuss Your Project</a>
+        <p class="mt-8 max-w-3xl text-sm text-slate">Paula Ambrosio Interior Design is an independent interior design studio and is not affiliated with the developer, sales team or condominium association of this building. Building names are used for identification only.</p>
+      </div>
+    </section>
+  </article>
+</Layout>
