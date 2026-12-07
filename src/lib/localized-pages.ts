@@ -1,5 +1,5 @@
 export type LocalizedBlock = { type: 'h2' | 'h3' | 'p'; text: string; items?: never } | { type: 'ul' | 'ol'; items: string[]; text?: never };
-export interface LocalizedPage { lang: 'pt-BR' | 'es-US'; kind: 'home' | 'turnkey' | 'express'; canonical: string; seoTitle: string; description: string; title: string; hero: string; blocks: LocalizedBlock[] }
+export interface LocalizedPage { lang: 'pt-BR' | 'es-US'; kind: 'home' | 'turnkey' | 'express' | 'millwork'; canonical: string; seoTitle: string; description: string; title: string; hero: string; blocks: LocalizedBlock[] }
 export const localizedPages: LocalizedPage[] = [
   {
     "lang": "pt-BR",
@@ -52,7 +52,7 @@ export const localizedPages: LocalizedPage[] = [
       },
       {
         "type": "p",
-        "text": "Armários, painéis de TV, bibliotecas, bares e outros elementos personalizados para as dimensões e necessidades da sua casa. [Conheça nossa marcenaria (em inglês)](/millwork/)."
+        "text": "Armários, painéis de TV, bibliotecas, bares e outros elementos personalizados para as dimensões e necessidades da sua casa. [Conheça nossa marcenaria sob medida](/pt/marcenaria-sob-medida-miami/)."
       },
       {
         "type": "h3",
@@ -143,7 +143,7 @@ export const localizedPages: LocalizedPage[] = [
       },
       {
         "type": "p",
-        "text": "Armarios, muebles para televisión, bibliotecas, bares y otros elementos diseñados para las dimensiones y necesidades de tu vivienda. [Carpintería a medida (en inglés)](/millwork/)."
+        "text": "Armarios, muebles para televisión, bibliotecas, bares y otros elementos diseñados para las dimensiones y necesidades de tu vivienda. [Carpintería a medida](/es/carpinteria-a-medida-miami/)."
       },
       {
         "type": "h3",
@@ -264,7 +264,7 @@ export const localizedPages: LocalizedPage[] = [
       },
       {
         "type": "p",
-        "text": "A [residência à beira d'água em Delray Beach](/projects/home-fl/) apresenta a integração de materiais, mobiliário, iluminação e marcenaria. Conheça também nossa [marcenaria sob medida (em inglês)](/millwork/)."
+        "text": "A [residência à beira d'água em Delray Beach](/projects/home-fl/) apresenta a integração de materiais, mobiliário, iluminação e marcenaria. Conheça também nossa [marcenaria sob medida](/pt/marcenaria-sob-medida-miami/)."
       },
       {
         "type": "p",
@@ -397,7 +397,7 @@ export const localizedPages: LocalizedPage[] = [
       },
       {
         "type": "p",
-        "text": "La [residencia frente al agua en Delray Beach](/projects/home-fl/) muestra la integración de materiales, mobiliario, iluminación y carpintería. Explora también nuestro servicio de [carpintería a medida (en inglés)](/millwork/)."
+        "text": "La [residencia frente al agua en Delray Beach](/projects/home-fl/) muestra la integración de materiales, mobiliario, iluminación y carpintería. Explora también nuestro servicio de [carpintería a medida](/es/carpinteria-a-medida-miami/)."
       },
       {
         "type": "p",
@@ -680,5 +680,163 @@ export const localizedPages: LocalizedPage[] = [
         "text": "Envíanos la ubicación, el plano si lo tienes, los ambientes que quieres amueblar y la fecha deseada. Revisaremos tu proyecto y la viabilidad de Design Express."
       }
     ]
-  }
+  },
+{
+  "lang": "pt-BR",
+  "kind": "millwork",
+  "canonical": "/pt/marcenaria-sob-medida-miami/",
+  "seoTitle": "Marcenaria Sob Medida em Miami | Paula Ambrosio",
+  "description": "Projeto de marcenaria sob medida em Miami: cozinhas, armários, closets, painéis de TV e móveis planejados, com fabricação e instalação coordenadas.",
+  "title": "Marcenaria sob medida em Miami",
+  "hero": "Desenhamos armários, closets, painéis de TV e móveis planejados para a sua residência em Miami e no sul da Flórida. O projeto considera o espaço real, a iluminação, os acabamentos e a sua rotina.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "O que é marcenaria sob medida?"
+    },
+    {
+      "type": "p",
+      "text": "Se você procura um marceneiro em Miami para um projeto de interiores, começamos pelo desenho e pela especificação de cada peça. Nosso studio desenvolve o layout e os detalhes de materiais e ferragens e pode coordenar a fabricação e a instalação com parceiros, conforme o escopo contratado. Não oferecemos reparos gerais de carpintaria como serviço avulso."
+    },
+    {
+      "type": "h2",
+      "text": "Armários de cozinha e banheiro"
+    },
+    {
+      "type": "p",
+      "text": "Planejamos o armazenamento, a altura das bancadas, os eletrodomésticos e a circulação antes de definir portas, gavetas e acabamentos. Em banheiros, a marcenaria deve dialogar com a iluminação, as instalações hidráulicas e as condições de umidade. Confirmamos as medidas e as responsabilidades antes da fabricação."
+    },
+    {
+      "type": "h2",
+      "text": "Closets, painéis e móveis planejados"
+    },
+    {
+      "type": "p",
+      "text": "Um closet pode combinar áreas para roupas longas, gavetas, sapatos e iluminação. Em uma sala, painéis de TV, estantes e armários embutidos precisam acomodar equipamentos e prever os pontos elétricos. A [residência de Coral Gables (em inglês)](/projects/home-it/) e a [residência de Boca Raton (em inglês)](/projects/home-tr/) mostram exemplos de estantes e painéis integrados ao projeto."
+    },
+    {
+      "type": "h2",
+      "text": "Marcenaria para apartamentos e condomínios"
+    },
+    {
+      "type": "p",
+      "text": "Em Miami, Aventura, Bal Harbour e Sunny Isles Beach, verificamos o acesso ao imóvel, as dimensões reais, o tamanho dos elevadores e as regras de entrega e instalação do edifício. Quando o trabalho envolve obra ou instalações que exigem profissionais licenciados, colaboramos com os profissionais apropriados. Conheça também nosso [guia de reforma de condomínios (em inglês)](/condo-renovation-interior-design-miami/)."
+    },
+    {
+      "type": "h2",
+      "text": "Perguntas frequentes"
+    },
+    {
+      "type": "h3",
+      "text": "Posso começar com um único ambiente?"
+    },
+    {
+      "type": "p",
+      "text": "Sim. Podemos avaliar uma cozinha, um closet, um painel de TV ou outro ambiente e definir o escopo adequado."
+    },
+    {
+      "type": "h3",
+      "text": "Vocês fabricam e instalam os móveis?"
+    },
+    {
+      "type": "p",
+      "text": "O studio desenvolve o design e as especificações e pode coordenar fabricação e instalação com parceiros conforme o escopo aprovado. As responsabilidades e as condições são definidas na proposta."
+    },
+    {
+      "type": "h3",
+      "text": "Como solicitar um orçamento?"
+    },
+    {
+      "type": "p",
+      "text": "Compartilhe a localização do imóvel, fotos ou planta, os ambientes desejados e o prazo. O orçamento é personalizado segundo as medidas, os materiais e o escopo."
+    },
+    {
+      "type": "h2",
+      "text": "Planeje seu projeto em português"
+    },
+    {
+      "type": "p",
+      "text": "Se você precisa de uma residência completa, conheça também o [projeto turnkey em Miami](/pt/design-de-interiores-turnkey-miami/). Podemos conversar em português sobre as prioridades da sua casa, mesmo que você esteja fora dos Estados Unidos."
+    }
+  ]
+},
+{
+  "lang": "es-US",
+  "kind": "millwork",
+  "canonical": "/es/carpinteria-a-medida-miami/",
+  "seoTitle": "Carpintería a Medida en Miami | Paula Ambrosio",
+  "description": "Diseño de carpintería a medida en Miami: gabinetes de cocina, baños, closets, paneles y muebles empotrados. Coordinación con fabricantes e instaladores.",
+  "title": "Carpintería a medida en Miami",
+  "hero": "Diseñamos gabinetes, armarios, muebles para televisión y soluciones de almacenamiento a medida para viviendas en Miami y el sur de Florida, considerando la distribución, los materiales y la forma de vivir.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Diseño de carpintería a medida"
+    },
+    {
+      "type": "p",
+      "text": "Si buscas un carpintero o fabricante de gabinetes en Miami para un proyecto de interiores, nuestro estudio empieza por el diseño y las especificaciones de cada pieza. Podemos coordinar la fabricación y la instalación con colaboradores según el alcance acordado. No ofrecemos reparaciones generales de carpintería como servicio independiente."
+    },
+    {
+      "type": "h2",
+      "text": "Gabinetes de cocina y muebles de baño"
+    },
+    {
+      "type": "p",
+      "text": "Planificamos el almacenamiento, los electrodomésticos, la altura de las superficies y la circulación antes de seleccionar puertas, cajones y acabados. En los baños, el mobiliario debe coordinarse con la iluminación, las instalaciones y las condiciones de humedad. Confirmamos las dimensiones y responsabilidades antes de fabricar."
+    },
+    {
+      "type": "h2",
+      "text": "Closets, paneles de madera y muebles empotrados"
+    },
+    {
+      "type": "p",
+      "text": "Un vestidor puede integrar zonas para ropa larga, cajones, zapatos e iluminación. En la sala, los muebles para televisión, las bibliotecas y los gabinetes empotrados requieren espacio para equipos y coordinación eléctrica. La [residencia de Coral Gables (en inglés)](/projects/home-it/) y la [residencia de Boca Raton (en inglés)](/projects/home-tr/) ilustran soluciones integradas al diseño."
+    },
+    {
+      "type": "h2",
+      "text": "Carpintería para apartamentos y condominios"
+    },
+    {
+      "type": "p",
+      "text": "En Miami, Aventura, Bal Harbour y Sunny Isles Beach, revisamos las medidas reales, el acceso al inmueble, el tamaño de los ascensores y las normas del edificio para entregas e instalación. Cuando el alcance exige un contratista autorizado, colaboramos con los profesionales correspondientes. Consulta nuestra [guía de remodelación de condominios (en inglés)](/condo-renovation-interior-design-miami/)."
+    },
+    {
+      "type": "h2",
+      "text": "Preguntas frecuentes"
+    },
+    {
+      "type": "h3",
+      "text": "¿Puedo empezar con una sola habitación?"
+    },
+    {
+      "type": "p",
+      "text": "Sí. Podemos evaluar una cocina, un closet, un mueble para televisión u otra área para definir el alcance adecuado."
+    },
+    {
+      "type": "h3",
+      "text": "¿Fabrican e instalan los muebles?"
+    },
+    {
+      "type": "p",
+      "text": "El estudio desarrolla el diseño y las especificaciones y puede coordinar la fabricación e instalación con colaboradores según el alcance aprobado. Las responsabilidades se definen en la propuesta."
+    },
+    {
+      "type": "h3",
+      "text": "¿Cómo solicito una cotización?"
+    },
+    {
+      "type": "p",
+      "text": "Comparte la ubicación, las fotos o el plano, las áreas que deseas transformar y el plazo. La cotización se prepara según las dimensiones, materiales y alcance."
+    },
+    {
+      "type": "h2",
+      "text": "Planifiquemos tu proyecto en español"
+    },
+    {
+      "type": "p",
+      "text": "Para amueblar y diseñar una vivienda completa, conoce nuestro [servicio llave en mano en Miami](/es/diseno-de-interiores-llave-en-mano-miami/). Podemos conversar en español, también si vives fuera de Estados Unidos."
+    }
+  ]
+}
 ];

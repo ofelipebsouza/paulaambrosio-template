@@ -4,6 +4,7 @@ const clusters = [
   ['/', '/pt/', '/es/'],
   ['/turnkey-interior-design-miami/', '/pt/design-de-interiores-turnkey-miami/', '/es/diseno-de-interiores-llave-en-mano-miami/'],
   ['/design-express-miami/', '/pt/mobiliar-apartamento-miami/', '/es/amueblar-apartamento-miami/'],
+  ['/millwork/', '/pt/marcenaria-sob-medida-miami/', '/es/carpinteria-a-medida-miami/'],
 ] as const;
 
 export function localizedAlternates(canonical: string) {
