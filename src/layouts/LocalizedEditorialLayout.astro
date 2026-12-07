@@ -8,23 +8,28 @@ import { schemaScript, faqSchema } from '../lib/seo';
 import homeImg from '../assets/projects/home-aa/web/04.webp';
 import turnkeyImg from '../assets/projects/home-fl/web/21.webp';
 import expressImg from '../assets/projects/home-s/web/01.webp';
+import millworkImg from '../assets/projects/home-it/web/01.webp';
 
 const { page } = Astro.props as { page: LocalizedPage };
 const pt = page.lang === 'pt-BR';
 const home = pt ? '/pt/' : '/es/';
 const turnkey = pt ? '/pt/design-de-interiores-turnkey-miami/' : '/es/diseno-de-interiores-llave-en-mano-miami/';
 const express = pt ? '/pt/mobiliar-apartamento-miami/' : '/es/amueblar-apartamento-miami/';
+const millwork = pt ? '/pt/marcenaria-sob-medida-miami/' : '/es/carpinteria-a-medida-miami/';
 const items = [
   { href: home, text: pt ? 'Início' : 'Inicio' },
   { href: turnkey, text: pt ? 'Projeto turnkey' : 'Llave en mano' },
   { href: express, text: 'Design Express' },
+  { href: millwork, text: pt ? 'Marcenaria' : 'Carpintería' },
 ];
 const alt = page.kind === 'home'
   ? (pt ? 'Entrada de residência em North Miami com painéis de carvalho, espelho e iluminação integrada' : 'Entrada de residencia en North Miami con paneles de roble, espejo e iluminación integrada')
   : page.kind === 'turnkey'
     ? (pt ? 'Sala de estar de residência em Delray Beach com assentos claros e painel de madeira' : 'Sala de residencia en Delray Beach con asientos claros y panel de madera')
+    : page.kind === 'millwork'
+    ? (pt ? 'Sala de residência em Coral Gables com painel de carvalho e armários embutidos' : 'Sala de residencia en Coral Gables con panel de roble y gabinetes empotrados')
     : (pt ? 'Cozinha de residência em Boca Raton com ilha clara e armários integrados' : 'Cocina de residencia en Boca Raton con isla clara y armarios integrados');
-const image = page.kind === 'home' ? homeImg : page.kind === 'turnkey' ? turnkeyImg : expressImg;
+const image = page.kind === 'home' ? homeImg : page.kind === 'turnkey' ? turnkeyImg : page.kind === 'millwork' ? millworkImg : expressImg;
 const caption = pt ? 'Referência do portfólio do studio' : 'Referencia del portafolio del estudio';
 const contact = pt ? 'Formulário de contato (em inglês)' : 'Formulario de contacto (en inglés)';
 const primary = pt ? 'Conversar pelo WhatsApp' : 'Conversar por WhatsApp';
