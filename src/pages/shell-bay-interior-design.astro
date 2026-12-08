@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import studioPhoto from '../assets/projects/home-tr/web/04.webp';
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
 import FAQ from '../components/ui/FAQ.astro';
@@ -35,6 +37,10 @@ const faqs = [
         <a href="/contact/" class="btn-primary mt-8 inline-flex" data-analytics-event="cta_start_project" data-analytics-location="hero">Plan Your Residence</a>
       </div>
     </header>
+    <figure class="container-editorial pt-12 lg:pt-16">
+      <Image src={studioPhoto} alt="Bright sitting room with white upholstery, orange cushions and a striped rug" class="w-full max-h-[640px] object-cover" loading="eager" />
+      <figcaption class="mt-3 text-sm text-slate"><a href="/projects/home-tr/" class="underline underline-offset-4">Paula Ambrosio Interior Design portfolio.</a> Design reference from a completed studio project in Boca Raton, not a residence at Shell Bay.</figcaption>
+    </figure>
     <section aria-labelledby="living-heading" class="container-editorial grid gap-10 py-16 lg:grid-cols-2 lg:py-24">
       <div>
         <h2 id="living-heading" class="font-display text-4xl">Keep the landscape part of the room</h2>
