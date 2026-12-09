@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import conceptHero from '../assets/penthouse-miami-beach-concept.webp';
+import portfolioReference from '../assets/projects/home-it/web/01.webp';
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
 import CtaBanner from '../components/ui/CtaBanner.astro';
@@ -10,8 +11,8 @@ import { faqSchema, schemaScript, serviceSchema, webPageSchema } from '../lib/se
 
 const path = '/penthouse-interior-design-miami-beach/';
 const heading = 'Penthouse Interior Design in Miami Beach';
-const title = 'Penthouse Interior Designer in Miami Beach | Paula Ambrosio Interior Design';
-const description = 'Luxury penthouse and condo interior design in Miami Beach, Bal Harbour, Sunny Isles Beach and Aventura. Turnkey design through installation and styling.';
+const title = 'Penthouse Interior Designer Miami Beach | Paula Ambrosio';
+const description = 'Penthouse interior design in Miami Beach, from floor plans and custom millwork to furniture, renovation design and coordinated installation.';
 const turnkey = serviceUrl('turnkey-interior-design-miami');
 const locations = ['miami-beach', 'bal-harbour', 'sunny-isles-beach', 'aventura', 'surfside'] as const;
 const locationNames = ['Miami Beach', 'Bal Harbour', 'Sunny Isles Beach', 'Aventura', 'Surfside'];
@@ -92,6 +93,22 @@ const sharePhoto = await getImage({ src: conceptHero, width: 1200, height: 630, 
           <p class="mt-5 leading-relaxed text-slate">See our <a href={projectUrl('hillsboro-beach-penthouse')} class="underline underline-offset-4">Rosewood Residences penthouse design study</a> in <a href={locationUrl('hillsboro-beach')} class="underline underline-offset-4">Hillsboro Beach</a>. The images are studio 3D renderings, not photographs of a completed installation.</p>
           <p class="mt-4 leading-relaxed text-slate">Buying or awaiting handover at Rosewood? Explore our <a href="/rosewood-residences-hillsboro-beach-interior-design/" class="underline underline-offset-4">interior design service for Rosewood Residences owners</a>.</p>
         </div>
+      </div>
+    </section>
+    <section class="border-t border-sand bg-bone py-16 lg:py-24">
+      <div class="container-editorial grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p class="eyebrow text-stone">Penthouse design decisions</p>
+          <h2 class="font-display mt-4 text-4xl">From the floor plan to the finished residence</h2>
+          <p class="mt-5 leading-relaxed text-slate">A new penthouse may be delivered with finishes already in place, or it may need a broader interior renovation. We review the floor plan and existing conditions before deciding what to retain, what to design from scratch and which work requires separate technical approvals.</p>
+          <p class="mt-4 leading-relaxed text-slate">For a furnishing project, we resolve seating orientation, circulation, window treatments and lighting around the actual view. For a renovation, we also consider cabinetry, appliance clearances and the relationship between the kitchen, dining room and entertaining spaces. Our <a href="/condo-renovation-interior-design-miami/" class="underline underline-offset-4">condo renovation design</a> and <a href="/millwork/" class="underline underline-offset-4">custom millwork services</a> can be included according to your scope.</p>
+          <p class="mt-4 leading-relaxed text-slate">If you are based outside Florida, we can review selections remotely and define which approvals, deliveries and installation milestones need your attention before you arrive.</p>
+          <a href="/contact/" class="btn-primary mt-7 inline-flex">Discuss your penthouse floor plan</a>
+        </div>
+        <figure>
+          <Image src={portfolioReference} alt="Coral Gables residence living room with a full-width oak media wall, open shelving and lower cabinets" widths={[480, 768, 1080]} sizes="(min-width: 1024px) 50vw, 100vw" format="webp" quality={78} loading="lazy" decoding="async" class="h-auto w-full" />
+          <figcaption class="mt-3 text-sm text-slate">Photograph from our Coral Gables residential portfolio, illustrating integrated millwork. This is a design reference, not a Miami Beach penthouse installation. <a href={projectUrl('home-it')} class="underline underline-offset-4">Explore the residence.</a></figcaption>
+        </figure>
       </div>
     </section>
     <section class="border-y border-sand bg-linen py-16">
