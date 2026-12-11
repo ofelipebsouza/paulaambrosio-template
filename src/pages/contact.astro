@@ -87,13 +87,14 @@ const sharePhoto = await getImage({ src: contactPhoto, width: 1200, height: 630,
 						{SOCIAL_LINKS.map(({ label, href }) => (
 							<a
 								href={href}
-								class="inline-flex h-11 w-11 items-center justify-center border border-sand bg-white text-graphite transition-colors hover:border-brass hover:text-coffee"
+								class="inline-flex min-h-11 items-center justify-center gap-2 border border-sand bg-white px-3 py-2 text-sm text-graphite transition-colors hover:border-brass hover:text-coffee"
 								target="_blank"
 								rel="noopener noreferrer"
-								aria-label={`${SITE.name} on ${label}`}
+								aria-label={label}
 								title={label}
 							>
 								<i class={`${socialIconMap[label] ?? 'ph ph-link'} text-xl`} aria-hidden="true"></i>
+								<span>{label}</span>
 							</a>
 						))}
 					</div>
