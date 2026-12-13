@@ -69,16 +69,16 @@ const configured = OPENAI_PIXEL_ENABLED || META_PIXEL_ENABLED || GOOGLE_TRACKING
   max-height: calc(100dvh - var(--consent-bottom) - max(12px, env(safe-area-inset-top)));
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 16px 16px 14px;
+  padding: 12px 14px 10px;
   border: 1px solid var(--color-sand, #ceb297);
   border-radius: 2px;
   background: var(--color-white, #fff);
   box-shadow: 0 16px 40px -18px rgb(31 27 24 / 28%);
  }
- .consent-panel h2 { margin: 0; font-size: 1.375rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
- .consent-copy { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--color-slate, #4f4540); }
+ .consent-panel h2 { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
+ .consent-copy { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--color-slate, #4f4540); }
  .consent-copy a, .consent-reload { color: var(--color-ink, #000); text-decoration: underline; text-underline-offset: 3px; }
- .consent-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+ .consent-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
  .consent-actions-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
  .consent-action {
   min-width: 0;
@@ -102,10 +102,16 @@ const configured = OPENAI_PIXEL_ENABLED || META_PIXEL_ENABLED || GOOGLE_TRACKING
  .consent-action:hover, .consent-open:hover .consent-open-label { background: var(--color-bone, #f9f5f0); }
  .consent-accept:hover { background: var(--color-coffee, #8c6a54); border-color: var(--color-coffee, #8c6a54); color: var(--color-white, #fff); }
  @media (max-width: 640px) {
-  .consent-panel { padding: 12px 12px 10px; }
-  .consent-panel h2 { font-size: 1.2rem; }
-  .consent-copy { margin-top: 6px; font-size: 13px; line-height: 1.45; }
-  .consent-actions { margin-top: 8px; gap: 6px; }
+  .consent-open, .consent-panel {
+   --consent-left: max(8px, env(safe-area-inset-left));
+   --consent-right: max(8px, env(safe-area-inset-right));
+   --consent-bottom: max(8px, env(safe-area-inset-bottom));
+  }
+  .consent-panel { padding: 8px 10px 8px; }
+  .consent-panel h2 { font-size: 1rem; }
+  .consent-copy { margin-top: 4px; font-size: 12px; line-height: 1.35; }
+  .consent-actions { margin-top: 6px; gap: 6px; }
+  .consent-action { padding: 8px 4px; letter-spacing: 0.08em; }
  }
  .consent-open, .consent-action, .consent-reload { cursor: pointer; }
  .consent-option { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; line-height: 1.5; cursor: pointer; }
@@ -115,6 +121,21 @@ const configured = OPENAI_PIXEL_ENABLED || META_PIXEL_ENABLED || GOOGLE_TRACKING
  .consent-reload { min-height: 44px; margin-top: 8px; padding: 8px 0; text-align: left; font-size: 13px; }
  .consent-status:empty { display: none; }
  #paula-consent-root :focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; }
+</style>
+<style is:global>
+ /* Reserve space so the last footer links can scroll clear of the fixed banner. */
+ body:has(#paula-consent-panel:not([hidden])) { padding-bottom: 220px; }
+ body:has(#paula-consent-preferences-panel:not([hidden])) { padding-bottom: 420px; }
+ @media (max-width: 639px) {
+  body:has(#paula-consent-panel:not([hidden])) { padding-bottom: 200px; }
+  body:has(#paula-consent-preferences-panel:not([hidden])) { padding-bottom: 440px; }
+  /* The hero photo is tall enough that the banner otherwise sits on the intro. */
+  body:has(#paula-consent-panel:not([hidden])) #hero-carousel { min-height: calc(80vw - 28px) !important; }
+ }
+ @media (min-width: 1024px) {
+  /* Shorten the homepage photo while the banner is open so the heading stays above it. */
+  body:has(#paula-consent-panel:not([hidden])) #hero-carousel { aspect-ratio: 3.05 / 1 !important; }
+ }
 </style>
 <script>
  import { restoreConsent, savedConsent, saveConsent, reloadRecommended, trackingAvailable, trackGoogleEvent } from '../lib/google-tracking/browser';
