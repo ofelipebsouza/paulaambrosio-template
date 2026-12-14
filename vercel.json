@@ -59,7 +59,9 @@
 		{ "source": "/blog", "destination": "/journal/", "permanent": true },
 		{ "source": "/blog/", "destination": "/journal/", "permanent": true },
 		{ "source": "/blog/:slug", "destination": "/journal/:slug/", "permanent": true },
-		{ "source": "/blog/:slug/", "destination": "/journal/:slug/", "permanent": true }
+		{ "source": "/blog/:slug/", "destination": "/journal/:slug/", "permanent": true },
+		{ "source": "/home-il", "destination": "/home-essence/", "permanent": true },
+		{ "source": "/home-il/", "destination": "/home-essence/", "permanent": true }
 	],
 	"crons": [
 		{
