@@ -1,4 +1,6 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+import ProjectThumbnail from './ProjectThumbnail.astro';
 import { projectUrl } from '../../config';
 
 interface Props {
@@ -17,14 +19,10 @@ const { projects, columns = 3 } = Astro.props;
 				data-analytics-event="portfolio_open"
 				data-analytics-project={project.id}
 			>
-				<img
-					src={project.data.featuredImage.src}
+				<ProjectThumbnail
+					src={project.data.featuredImage}
+					columns={columns}
 					alt={project.data.imageAlt ?? `${project.data.title}, ${project.data.location ?? 'luxury interior'}, designed by Paula Ambrosio Interior Design`}
-					width="1000"
-					height="750"
-					loading="lazy"
-					decoding="async"
-					class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
 				/>
 			</a>
 			<div class="mt-5">

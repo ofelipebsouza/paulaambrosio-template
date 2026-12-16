@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from 'astro';
+import ProjectThumbnail from './ProjectThumbnail.astro';
 import { projectUrl } from '../../config';
 
 interface Props {
@@ -8,7 +10,7 @@ interface Props {
 			title: string;
 			location?: string;
 			propertyType?: string;
-			featuredImage: { src: string }; // astro:assets ImageMetadata
+			featuredImage: ImageMetadata;
 			imageAlt?: string;
 		};
 	}[];
@@ -29,14 +31,10 @@ const cols =
 				data-analytics-event="portfolio_open"
 				data-analytics-project={project.id}
 			>
-				<img
-					src={project.data.featuredImage.src}
+				<ProjectThumbnail
+					src={project.data.featuredImage}
+					columns={columns}
 					alt={project.data.imageAlt ?? project.data.title}
-					width="1000"
-					height="750"
-					loading="lazy"
-					decoding="async"
-					class="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-[1.03]"
 				/>
 			</a>
 			<p class="eyebrow mt-5 text-stone">{project.data.location}</p>
