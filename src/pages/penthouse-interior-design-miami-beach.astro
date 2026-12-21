@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import conceptHero from '../assets/penthouse-miami-beach-concept.webp';
-import portfolioReference from '../assets/projects/home-it/web/01.webp';
+import portfolioReference from '../assets/projects/home-s/web/12.webp';
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
 import CtaBanner from '../components/ui/CtaBanner.astro';
@@ -106,8 +106,8 @@ const sharePhoto = await getImage({ src: conceptHero, width: 1200, height: 630, 
           <a href="/contact/" class="btn-primary mt-7 inline-flex">Discuss your penthouse floor plan</a>
         </div>
         <figure>
-          <Image src={portfolioReference} alt="Coral Gables residence living room with a full-width oak media wall, open shelving and lower cabinets" widths={[480, 768, 1080]} sizes="(min-width: 1024px) 50vw, 100vw" format="webp" quality={78} loading="lazy" decoding="async" class="h-auto w-full" />
-          <figcaption class="mt-3 text-sm text-slate">Photograph from our Coral Gables residential portfolio, illustrating integrated millwork. This is a design reference, not a Miami Beach penthouse installation. <a href={projectUrl('home-it')} class="underline underline-offset-4">Explore the residence.</a></figcaption>
+          <Image src={portfolioReference} alt="Kitchen island beside full-height cabinetry, with an open counter niche on the right" width={1152} height={864} fit="cover" widths={[384, 640, 768, 960, 1152]} sizes="(min-width: 1024px) calc((min(100vw, 80rem) - 9rem) / 2), calc(100vw - 3rem)" format="webp" quality={78} loading="lazy" decoding="async" class="h-auto w-full" />
+          <figcaption class="mt-3 text-sm text-slate"><strong>Completed high-rise residence in Boca Raton, Florida.</strong> Full-height cabinetry conceals a counter beside the island. When the niche is open, the work surface is close at hand without taking up space on the island. <a href={projectUrl('home-s')} class="underline underline-offset-4">See our Boca Raton residence.</a></figcaption>
         </figure>
       </div>
     </section>
