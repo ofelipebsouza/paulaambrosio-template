@@ -14,6 +14,39 @@ import { SITE, PERSON, serviceUrl, locationUrl } from '../config';
  * Do not add claims that are not verifiable (§42).
  */
 
+const services = [
+	{ label: 'Turnkey', name: 'turnkey interior design', href: serviceUrl('turnkey-interior-design-miami') },
+	{ label: 'Luxury Residential', name: 'luxury residential interior design', href: serviceUrl('luxury-residential-interior-design-miami') },
+	{ label: 'Penthouse', name: 'penthouse interior design', href: '/penthouse-interior-design-miami-beach/' },
+	{ label: 'Condo Renovation', name: 'condo renovation design', href: serviceUrl('condo-renovation-interior-design-miami') },
+	{ label: 'Custom Millwork', name: 'custom millwork', href: '/millwork/' },
+	{ label: 'Hospitality', name: 'hospitality interior design', href: serviceUrl('hospitality-interior-design-miami') },
+	{ label: 'Design Express', name: 'Design Express', href: serviceUrl('design-express-miami') },
+	{ label: 'Design Consultation', name: 'design consultations', href: serviceUrl('design-consultation-miami') },
+];
+
+const locations = [
+	{ label: 'Miami', href: locationUrl('miami') },
+	{ label: 'North Miami', href: locationUrl('north-miami') },
+	{ label: 'Miami Beach', href: locationUrl('miami-beach') },
+	{ label: 'Bal Harbour', href: locationUrl('bal-harbour') },
+	{ label: 'Bay Harbor Islands', href: locationUrl('bay-harbor-islands') },
+	{ label: 'Surfside', href: locationUrl('surfside') },
+	{ label: 'Sunny Isles Beach', href: locationUrl('sunny-isles-beach') },
+	{ label: 'Aventura', href: locationUrl('aventura') },
+	{ label: 'Key Biscayne', href: locationUrl('key-biscayne') },
+	{ label: 'Coral Gables', href: locationUrl('coral-gables') },
+	{ label: 'Pinecrest', href: locationUrl('pinecrest') },
+	{ label: 'Fort Lauderdale', href: locationUrl('fort-lauderdale') },
+	{ label: 'Hillsboro Beach', href: locationUrl('hillsboro-beach') },
+	{ label: 'Boca Raton', href: locationUrl('boca-raton') },
+	{ label: 'Delray Beach', href: locationUrl('delray-beach') },
+	{ label: 'Palm Beach', href: locationUrl('palm-beach') },
+];
+
+const languages = ['English', 'Portuguese', 'Spanish'];
+const list = new Intl.ListFormat('en-US', { type: 'conjunction' });
+
 const coreFaqs = [
 	{
 		question: 'Who is Paula Ambrosio?',
@@ -25,11 +58,11 @@ const coreFaqs = [
 	},
 	{
 		question: 'Where does the studio work?',
-		answer: 'The studio is based in Miami and serves Miami Beach, Sunny Isles Beach, Aventura, Bal Harbour, Boca Raton, Palm Beach and surrounding South Florida communities, as well as international clients acquiring property in the region.',
+		answer: `The studio is based in North Miami and serves ${list.format(locations.map(({ label }) => label))}. We also work remotely with owners who live outside the region.`,
 	},
 	{
 		question: 'What services does the studio offer?',
-		answer: 'Full-service interior design, turnkey interior design, luxury residential interior design and hospitality interior design, including interior architecture and space planning, custom millwork, kitchens and bathrooms, lighting, material selection, custom furniture, procurement, art and accessories, project coordination, installation and final styling.',
+		answer: `Our services include ${list.format(services.map(({ name }) => name))}. We define the design, procurement and installation responsibilities in the agreed scope.`,
 	},
 	{
 		question: 'What is turnkey interior design?',
@@ -48,8 +81,12 @@ const coreFaqs = [
 		answer: 'Yes. A majority of the studio\'s clients reside outside Florida during project execution. We run the entire process remotely through digital presentations, video walkthroughs and regular updates, ending with a coordinated white-glove installation.',
 	},
 	{
+		question: 'What languages does the studio speak?',
+		answer: `The studio works with clients in ${list.format(languages)}.`,
+	},
+	{
 		question: 'How do I start a project?',
-		answer: 'Use the Start Your Project button on any page or visit the contact page to send an inquiry. The studio will schedule a confidential discovery session to understand your residence, property or hospitality project.',
+		answer: `Use the Start Your Project button, call ${SITE.phone} or email ${SITE.email}. Our studio is at ${SITE.address}. We can arrange a confidential discovery session to understand your project.`,
 	},
 ];
 
@@ -100,18 +137,32 @@ const breadcrumbs: BreadcrumbEntry[] = [{ name: 'FAQ', url: '/faq' }];
 					<div>
 						<dt class="eyebrow text-stone">Services</dt>
 						<dd class="mt-1">
-							<a href={serviceUrl('turnkey-interior-design-miami')} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">Turnkey</a>, <a href={serviceUrl('luxury-residential-interior-design-miami')} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">Luxury Residential</a>, <a href={serviceUrl('hospitality-interior-design-miami')} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">Hospitality</a>, full-service interior design.
+							{services.map(({ label, href }, index) => (
+								<Fragment><a href={href} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">{label}</a>{index < services.length - 1 ? ', ' : ''}</Fragment>
+							))}
 						</dd>
 					</div>
 					<div>
 						<dt class="eyebrow text-stone">Service area</dt>
 						<dd class="mt-1">
-							<a href={locationUrl('miami')} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">Miami</a>, <a href={locationUrl('miami-beach')} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">Miami Beach</a>, <a href={locationUrl('sunny-isles-beach')} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">Sunny Isles Beach</a>, <a href={locationUrl('aventura')} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">Aventura</a>, <a href={locationUrl('bal-harbour')} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">Bal Harbour</a>, <a href={locationUrl('boca-raton')} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">Boca Raton</a>, <a href={locationUrl('palm-beach')} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">Palm Beach</a>.
+							{locations.map(({ label, href }, index) => (
+								<Fragment><a href={href} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">{label}</a>{index < locations.length - 1 ? ', ' : ''}</Fragment>
+							))}
 						</dd>
 					</div>
 					<div>
 						<dt class="eyebrow text-stone">Contact</dt>
-						<dd class="mt-1"><a href={`mailto:${SITE.email}`} class="underline decoration-brass/60 underline-offset-4 hover:text-ink">{SITE.email}</a></dd>
+						<dd class="mt-1">
+							<address class="space-y-1 not-italic">
+								<a href={`tel:${SITE.phoneE164}`} class="block underline decoration-brass/60 underline-offset-4 hover:text-ink">{SITE.phone}</a>
+								<a href={`mailto:${SITE.email}`} class="block underline decoration-brass/60 underline-offset-4 hover:text-ink">{SITE.email}</a>
+								<span class="block">{SITE.address}</span>
+							</address>
+						</dd>
+					</div>
+					<div>
+						<dt class="eyebrow text-stone">Languages</dt>
+						<dd class="mt-1">{languages.join(', ')}</dd>
 					</div>
 				</dl>
 			</div>
