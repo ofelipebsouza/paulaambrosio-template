@@ -1,6 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import conceptHero from '../assets/penthouse-miami-beach-concept.webp';
+import completedResidenceHero from '../assets/projects/jade-ocean-residence/web/living.webp';
 import portfolioReference from '../assets/projects/home-s/web/12.webp';
 import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
@@ -12,7 +12,7 @@ import { faqSchema, schemaScript, serviceSchema, webPageSchema } from '../lib/se
 const path = '/penthouse-interior-design-miami-beach/';
 const heading = 'Penthouse Interior Design in Miami Beach';
 const title = 'Penthouse Interior Designer Miami Beach | Paula Ambrosio';
-const description = 'Penthouse interior design in Miami Beach, from floor plans and custom millwork to furniture, renovation design and coordinated installation.';
+const description = 'Miami Beach penthouse interior design, custom millwork, furnishings and coordinated installation. See real South Florida homes and discuss your floor plan.';
 const turnkey = serviceUrl('turnkey-interior-design-miami');
 const locations = ['miami-beach', 'bal-harbour', 'sunny-isles-beach', 'aventura', 'surfside'] as const;
 const locationNames = ['Miami Beach', 'Bal Harbour', 'Sunny Isles Beach', 'Aventura', 'Surfside'];
@@ -30,9 +30,9 @@ const faqs = [
   { question: 'How long does a turnkey penthouse project take?', answer: 'The timeline depends on the scope, building approvals, product lead times and installation access. We discuss the schedule with you before work starts.' },
   { question: 'What does penthouse interior design cost in Miami Beach?', answer: 'Investment depends on the size of the residence, the work involved and the furnishings and finishes you select. After an initial conversation, we recommend the right service and prepare a proposal.' },
 ];
-const sharePhoto = await getImage({ src: conceptHero, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 80 });
+const sharePhoto = await getImage({ src: completedResidenceHero, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 80 });
 ---
-<Layout ogImage={sharePhoto.src} ogImageAlt="Concept rendering of a Miami Beach penthouse interior" {title} {description} canonical={path}>
+<Layout ogImage={sharePhoto.src} ogImageAlt="Paula Ambrosio in the completed Jade Ocean condominium in Sunny Isles Beach" {title} {description} canonical={path}>
   <Fragment slot="head" set:html={schemaScript(webPageSchema({ path, title, description, breadcrumbs }))} />
   <Fragment slot="head" set:html={schemaScript(serviceSchema({ path, name: heading, description, areaServed: [...locationNames, 'South Florida'] }))} />
   <Fragment slot="head" set:html={schemaScript(faqSchema(faqs))} />
@@ -52,8 +52,8 @@ const sharePhoto = await getImage({ src: conceptHero, width: 1200, height: 630, 
         </div>
         <figure class="mt-10">
           <Image
-            src={conceptHero}
-            alt="Penthouse living room concept with warm oak shelving, curved seating and an ocean sunset"
+            src={completedResidenceHero}
+            alt="Paula Ambrosio in a Jade Ocean living room with sheer curtains, a sculptural wood table and woven seating"
             widths={[480, 768, 1080, 1344]}
             sizes="(min-width: 1320px) 1240px, calc(100vw - 48px)"
             format="webp"
@@ -63,7 +63,7 @@ const sharePhoto = await getImage({ src: conceptHero, width: 1200, height: 630, 
             decoding="async"
             class="h-auto w-full"
           />
-          <figcaption class="mt-3 text-sm text-slate">Concept rendering</figcaption>
+          <figcaption class="mt-3 text-sm text-slate"><strong>Completed oceanfront condominium in Sunny Isles Beach, Florida.</strong> Paula Ambrosio at our Jade Ocean residence, shown as a South Florida design reference. <a href={projectUrl('jade-ocean-residence')} class="underline underline-offset-4">Explore the photographed Jade Ocean project.</a></figcaption>
         </figure>
       </div>
     </section>
@@ -131,5 +131,5 @@ const sharePhoto = await getImage({ src: conceptHero, width: 1200, height: 630, 
       <div class="mt-8"><FAQ {faqs} context="penthouse-miami-beach" /></div>
     </section>
   </article>
-  <CtaBanner title="Begin your penthouse project" body="Tell us about your residence, your timeline and how you want it to feel." primaryLabel="Start Your Project" secondaryLabel="Explore Turnkey Interior Design" secondaryHref={turnkey} />
+  <CtaBanner title="Begin your penthouse project" body="Share your floor plan, building name, expected move-in date and whether you need furnishings or renovation design. We can help define the right scope for your residence." primaryLabel="Start Your Project" secondaryLabel="Explore Turnkey Interior Design" secondaryHref={turnkey} />
 </Layout>
