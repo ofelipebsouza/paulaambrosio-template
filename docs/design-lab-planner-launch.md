@@ -1,0 +1,8 @@
+# Design Lab planner — draft review only
+
+- US$9.00 one-time purchase. Both 18-page language editions are included once purchase delivery is configured; neither route accepts payment today.
+- The pages are intentionally noindex and excluded from the public sitemap. Only selected low-resolution raster preview samples are committed. No paid files, source PPTX, template links or credentials may be committed to the public repository.
+- The existing Layout Starter Kit is prelaunch. Home Essence uses a physical-product Stripe Payment Link. Neither implements a tested digital fulfillment path. Vice City uses an external Stan checkout; do not substitute this checkout for the independent Stripe route.
+- Before enabling Stripe: sandbox purchase for exactly $9.00 USD; signed webhook validation; server-side paid session / product ID / amount / currency validation; idempotent fulfillment against retries; private storage and authenticated or expiring links; delivery emails/retries; both language choices; failed, canceled and unpaid sessions deny access; confirm no tax or fee surprises and customer-facing support/terms; a separate live-mode review. Never expose a success page download without verifying paid entitlement. Canva editability must be tested with a buyer-only copy, not the master.
+- No production publication, merge, or payment link until owner approves verified buyer fulfillment. Do not edit existing checkout links, forms, tracking or ads.
+- On approved launch, decide whether to retain noindex; update matching sitemap policy if indexing is intentionally enabled. Run existing build and sitemap validation, verify canonical/locale behavior, inspect mobile page, test payment and delivery in sandbox before sending people to checkout.
