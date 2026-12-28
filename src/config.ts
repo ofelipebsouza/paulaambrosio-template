@@ -124,6 +124,7 @@ export const NAV_RIGHT = [
 	},
 	{ label: 'Journal', href: '/journal/' },
 	{ label: 'Press', href: '/press/' },
+	{ label: 'Shop', href: '/shop/' },
 	{ label: 'Contact', href: '/contact/' },
 ] as const;
 
