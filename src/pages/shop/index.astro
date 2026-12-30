@@ -1,0 +1,224 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { schemaScript, webPageSchema } from '../../lib/seo';
+import hero from '../../assets/shop/signature-mic-in-hand.webp';
+import mic from '../../assets/shop/signature-mic-close.webp';
+import planner from '../../assets/shop/design-lab-planner.webp';
+import classicClip from '../../assets/shop/journal-clips-concept.webp';
+import studioClip from '../../assets/shop/studio-clips-concept.webp';
+
+const path = '/shop/';
+const description = 'A small collection from Paula Ambrosio, including Signature Mic holders, the Design Lab Interior Designer Planner and studio objects in development.';
+const breadcrumbs = [{ name: 'Shop', url: path }];
+const micEditions = [
+	{
+		name: 'Standard',
+		price: '$25.95',
+		copy: 'Black holder with a blank front. Ships within seven days of ordering.',
+		listing: 'https://stan.store/Paulaambrosio_/p/signature-mic-standard',
+	},
+	{
+		name: 'Custom Logo',
+		price: '$31.94',
+		copy: 'Personalized with your logo. Share a PNG or SVG link at checkout. Ships within seven days of receiving your order and usable artwork.',
+		listing: 'https://stan.store/Paulaambrosio_/p/signature-mic-custom-logo',
+	},
+] as const;
+const concepts = [
+	{
+		id: 'journal-clips-classic',
+		name: 'Journal Clips Classic',
+		image: classicClip,
+		alt: 'Digital preview of the Journal Clips Classic concept collection',
+		copy: 'A clip for keeping your place in a journal or notebook.',
+	},
+	{
+		id: 'design-lab-studio-clips',
+		name: 'Design Lab Studio Clips',
+		image: studioClip,
+		alt: 'Digital preview of the Design Lab Studio Clips concept collection',
+		copy: 'A studio clip collection designed around the notes and papers you use every day.',
+	},
+] as const;
+---
+<Layout
+	title="The Curated Edit | Studio Shop"
+	{description}
+	canonical={path}
+	ogImage="/images/shop/the-curated-edit-og.jpg"
+	ogImageAlt="The Curated Edit by Paula Ambrosio with a photograph of the custom Signature Mic holder"
+	noindex
+>
+	<Fragment slot="head" set:html={schemaScript(webPageSchema({
+		path,
+		title: 'The Curated Edit by Paula Ambrosio',
+		description,
+		breadcrumbs,
+	}))} />
+
+	<div class="shop">
+		<section class="shop-hero" aria-labelledby="shop-title">
+			<div class="container-editorial shop-hero-inner">
+				<div class="hero-copy">
+					<Breadcrumbs items={breadcrumbs} />
+					<p class="shop-kicker">The studio shop</p>
+					<h1 id="shop-title" class="font-display">The Curated <em>Edit</em></h1>
+					<p class="byline">By Paula Ambrosio</p>
+					<p class="hero-intro">Objects and tools for the work you love. A small collection from our studio, from the way we film to the way we plan.</p>
+					<a href="#the-edit" class="shop-button shop-button-filled">Explore the edit <span aria-hidden="true">↓</span></a>
+				</div>
+				<figure class="hero-image">
+					<Image src={hero} alt="Paula Ambrosio Signature Mic holder beside a hand on wood, showing the custom version" widths={[480, 640, 800, 1200]} sizes="(min-width: 1100px) 47vw, (min-width: 800px) 50vw, calc(100vw - 3rem)" quality={82} loading="eager" fetchpriority="high" decoding="async" />
+					<figcaption>01 <span aria-hidden="true">/</span> Signature Mic, custom logo example</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<div class="container-editorial shop-catalog" id="the-edit">
+			<div class="catalog-heading">
+				<div>
+					<p class="shop-kicker">The first collection</p>
+					<h2 class="font-display">Tools from the studio</h2>
+				</div>
+				<nav aria-label="Shop collections" class="shop-jumps">
+					<a href="#signature-mic">Signature Mic</a>
+					<a href="#design-lab-planner">Design Lab Planner</a>
+					<a href="#in-development">Coming Soon</a>
+				</nav>
+			</div>
+			<p class="checkout-note">Direct Stripe checkout is not yet available on this site. The products below with Stan links are available through our existing Stan Store.</p>
+			<article class="shop-feature mic-feature" id="signature-mic" aria-labelledby="mic-title">
+				<figure class="shop-figure mic-figure">
+					<Image src={mic} alt="Black Signature Mic holder engraved with the Paula Ambrosio logo, photographed on wood" widths={[400, 600, 800, 960]} sizes="(min-width: 1100px) 38vw, (min-width: 800px) 43vw, calc(100vw - 3rem)" quality={80} loading="lazy" decoding="async" />
+					<figcaption>Photograph of the custom logo holder. The standard holder has a blank front.</figcaption>
+				</figure>
+				<div class="feature-copy">
+					<p class="shop-kicker">01 <span aria-hidden="true">/</span> Studio objects</p>
+					<h3 id="mic-title" class="font-display">Signature Mic Holder</h3>
+					<p>A handheld holder for the Hollyland LARK M2 wireless transmitter. Choose a plain black finish or make it yours with a logo.</p>
+					<p class="shop-spec">Black finish <span aria-hidden="true">·</span> Approx. 77 g <span aria-hidden="true">·</span> 6 × 2.5 in.</p>
+					<p class="shop-important">Holder only. Wireless microphone not included. Designed for Hollyland LARK M2 only.</p>
+					<div class="edition-grid">
+						{micEditions.map((edition) => (
+							<section class="edition" aria-label={edition.name + ' Signature Mic edition'}>
+								<h4>{edition.name}</h4>
+								<p class="price">{edition.price}</p>
+								<p class="offer-copy">{edition.copy}</p>
+								<a href={edition.listing} class="shop-text-link" aria-label={edition.name + ' Signature Mic listing on Stan'}>View on Stan <span aria-hidden="true">↗</span></a>
+							</section>
+						))}
+					</div>
+					<p class="shop-fine">Both totals include $4.95 U.S. shipping and do not include applicable tax. U.S. shipping only. Transit time is additional.</p>
+				</div>
+			</article>
+			<article class="shop-feature planner-feature" id="design-lab-planner" aria-labelledby="planner-title">
+				<figure class="shop-figure planner-figure">
+					<Image src={planner} alt="Artwork showing sample pages of the Design Lab Interior Designer Planner" widths={[400, 600, 800, 1000]} sizes="(min-width: 1100px) 42vw, (min-width: 800px) 46vw, calc(100vw - 3rem)" quality={80} loading="lazy" decoding="async" />
+					<figcaption>Planner artwork, English edition shown.</figcaption>
+				</figure>
+				<div class="feature-copy">
+					<p class="shop-kicker">02 <span aria-hidden="true">/</span> Design Lab</p>
+					<h3 id="planner-title" class="font-display">Interior Designer Planner</h3>
+					<p>An undated digital planner for the work between the first briefing and the final handover. Organize site visits, room notes, purchases, deliveries and approvals.</p>
+					<p class="shop-spec">English and Portuguese <span aria-hidden="true">·</span> 18 pages per language</p>
+					<p class="shop-fine">Printable A4 PDFs and editable files to import into Canva. Digital product, no physical shipment.</p>
+					<p class="price planner-price">$9.00</p>
+					<a href="https://stan.store/Paulaambrosio_/p/design-lab--interior-designer-planner" class="shop-button shop-button-filled" aria-label="Interior Designer Planner listing on Stan">View on Stan <span aria-hidden="true">↗</span></a>
+				</div>
+			</article>
+		</div>
+
+		<section class="shop-concepts" id="in-development" aria-labelledby="concepts-title">
+			<div class="container-editorial">
+				<p class="shop-kicker">03 <span aria-hidden="true">/</span> In development</p>
+				<h2 id="concepts-title" class="font-display">On the worktable</h2>
+				<p class="concept-intro">A first look at two clip collections in development. These are digital concept previews, not photographs of finished products. Neither is available to order yet.</p>
+				<div class="concept-grid">
+					{concepts.map((concept) => (
+						<article class="concept-card" aria-labelledby={concept.id}>
+							<Image src={concept.image} alt={concept.alt} widths={[420, 640, 900, 1120]} sizes="(min-width: 1000px) 43vw, (min-width: 700px) 45vw, calc(100vw - 3rem)" quality={85} loading="lazy" decoding="async" />
+							<div class="concept-copy">
+								<p class="concept-status">Coming Soon</p>
+								<h3 id={concept.id} class="font-display">{concept.name}</h3>
+								<p>{concept.copy}</p>
+							</div>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+	</div>
+</Layout>
+
+<style>
+	.shop { --shop-paper: #f8f5ef; --shop-cream: #eee6da; --shop-ink: #2e241d; --shop-muted: #5b4b3d; --shop-rule: #cbbdac; color: var(--shop-ink); background: var(--shop-paper); }
+	.shop-hero { background: var(--shop-cream); border-bottom: 1px solid var(--shop-rule); }
+	.shop-hero-inner { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(2.25rem, 6vw, 6.25rem); padding-block: clamp(2.5rem, 5.6vw, 5.35rem); }
+	.shop-kicker, .byline, .concept-status { font-size: .72rem; line-height: 1.45; font-weight: 650; text-transform: uppercase; letter-spacing: .15em; color: var(--shop-muted); }
+	.shop-kicker { margin: 0 0 .75rem; }
+	.hero-copy :global(nav) { margin-bottom: clamp(1.65rem, 4vw, 3rem); }
+	.hero-copy h1 { margin: .35rem 0 1.3rem; font-size: clamp(3.4rem, 7.15vw, 7.4rem); font-weight: 500; line-height: .87; letter-spacing: -.055em; }
+	.hero-copy h1 em { display: block; font-weight: 500; }
+	.byline { margin-block: 1.15rem; }
+	.hero-intro { max-width: 34ch; margin-bottom: 1.8rem; color: var(--shop-muted); line-height: 1.65; font-size: 1rem; }
+	.shop-button { display: inline-flex; min-height: 3rem; align-items: center; gap: 1rem; padding: .65rem 1rem; border: 1px solid var(--shop-ink); font-size: .77rem; font-weight: 650; letter-spacing: .035em; }
+	.shop-button-filled { background: var(--shop-ink); color: #fffaf2; }
+	.shop-button-filled:hover { background: #544233; }
+	.shop a:focus-visible { outline: 2px solid #8d3e30; outline-offset: 4px; }
+	.hero-image, .shop-figure { margin: 0; }
+	.hero-image img { width: 100%; aspect-ratio: 128 / 110; object-fit: cover; background: #b17e55; }
+	.shop figcaption { padding-top: .7rem; font-size: .73rem; color: var(--shop-muted); line-height: 1.5; }
+	#the-edit, .shop-feature, .shop-concepts { scroll-margin-top: 6rem; }
+	.shop-catalog, .shop-concepts { padding-block: clamp(3rem, 6.5vw, 6.5rem); }
+	.catalog-heading { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .8rem 2rem; justify-content: space-between; padding-bottom: 1.35rem; border-bottom: 1px solid var(--shop-rule); }
+	.catalog-heading h2, .shop-concepts h2 { margin: 0; font-size: clamp(2.35rem, 4.2vw, 4.2rem); line-height: 1.02; letter-spacing: -.035em; }
+	.shop-jumps { display: flex; gap: 0 1.15rem; flex-wrap: wrap; color: var(--shop-muted); font-size: .78rem; }
+	.shop-jumps a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .28em; }
+	.checkout-note { margin-block: 1.15rem clamp(2.25rem, 4.6vw, 4.5rem); max-width: 65ch; font-size: .86rem; line-height: 1.5; color: var(--shop-muted); }
+	.shop-feature { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(1.8rem, 5.5vw, 5.5rem); align-items: start; }
+	.shop-feature + .shop-feature { margin-top: clamp(3.3rem, 7vw, 7rem); padding-top: clamp(3.3rem, 7vw, 7rem); border-top: 1px solid var(--shop-rule); }
+	.shop-figure img { display: block; width: 100%; height: auto; }
+	.feature-copy { align-self: center; }
+	.feature-copy h3 { font-size: clamp(2.1rem, 3.8vw, 3.8rem); margin: 0 0 .8rem; line-height: .98; letter-spacing: -.03em; }
+	.feature-copy > p:not(.shop-kicker):not(.price) { max-width: 55ch; line-height: 1.55; margin-bottom: .85rem; }
+	.shop-spec { font-size: .88rem; font-weight: 650; }
+	.shop-important { font-size: .8rem; font-weight: 650; }
+	.edition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 .85rem; }
+	.edition { display: flex; flex-direction: column; padding: .95rem; border: 1px solid var(--shop-rule); background: #fffcf6; }
+	.edition h4 { font-size: .92rem; margin: 0 0 .18rem; }
+	.price { margin: 0; font-size: 1.35rem; font-variant-numeric: tabular-nums; font-weight: 650; }
+	.offer-copy { flex: 1; min-width: 0; margin: .45rem 0; color: var(--shop-muted); font-size: .82rem; line-height: 1.55; }
+	.shop-text-link { display: inline-flex; align-items: center; align-self: flex-start; gap: .45rem; min-height: 44px; font-size: .81rem; font-weight: 650; text-decoration: underline; text-underline-offset: .26em; }
+	.shop-fine { color: var(--shop-muted); font-size: .82rem; }
+	.planner-feature { grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr); }
+	.planner-figure { order: 2; }
+	.planner-price { font-size: 1.5rem; margin-bottom: .75rem; }
+	.shop-concepts { background: #ede8e0; border-top: 1px solid var(--shop-rule); }
+	.concept-intro { max-width: 59ch; margin: 1rem 0 2rem; color: var(--shop-muted); line-height: 1.55; }
+	.concept-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.25rem); }
+	.concept-card { border: 1px solid var(--shop-rule); background: var(--shop-paper); }
+	.concept-card img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--shop-rule); }
+	.concept-copy { padding: clamp(1rem, 2.4vw, 1.8rem); }
+	.concept-status { margin-bottom: .4rem; }
+	.concept-copy h3 { font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.05; letter-spacing: -.025em; margin-bottom: .4rem; }
+	.concept-copy p:last-child { font-size: .86rem; color: var(--shop-muted); line-height: 1.55; }
+	@media (max-width: 799px) {
+		.shop-hero-inner, .shop-feature, .planner-feature { grid-template-columns: minmax(0, 1fr); }
+		.hero-copy h1 { font-size: clamp(3.35rem, 12vw, 5.85rem); }
+		.shop-hero-inner { gap: 1.7rem; }
+		.hero-copy :global(nav) { margin-bottom: 1.35rem; }
+		.hero-image img { aspect-ratio: 5 / 4; }
+		.planner-figure { order: 0; }
+		.shop-figure img { max-height: 38rem; object-fit: cover; }
+		.mic-figure img { max-height: 24rem; object-position: center; }
+	}
+	@media (max-width: 699px) {
+		.concept-grid { grid-template-columns: minmax(0, 1fr); }
+	}
+	@media (max-width: 380px) {
+		.edition-grid { grid-template-columns: minmax(0, 1fr); }
+	}
+</style>
+
